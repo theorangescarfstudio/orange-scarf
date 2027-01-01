@@ -3,8 +3,9 @@
  "episodes": {
   "EP01": {
    "youtube_id": "rVn7pj01zcY",
-   "checked": "2027-01-01T19:46:51+00:00",
+   "checked": "2027-01-01T20:04:54+00:00",
    "total": null,
+   "first3": null,
    "countries": [],
    "traffic": [],
    "retention": null
