@@ -6,13 +6,13 @@
 <p>Last updated: January 2, 2027</p>
 <p>This policy covers the Orange Scarf Stories app, a private tool used only by the owner of the Orange Scarf Stories YouTube channel. The app uses YouTube API Services.</p>
 <h2>What the app accesses</h2>
-<p>With the channel owner's permission, the app reads the channel's ID, its list of uploads, and the title, description, tags, category, language, translations and visibility of its videos.</p>
+<p>With the channel owner's permission, the app reads the channel's ID, its list of uploads, and the title, description, tags, category, language, translations and visibility of its videos. It also reads aggregate statistics for the channel's own public videos from YouTube Analytics: views, watch time, audience retention, likes, comments, shares, subscribers gained, countries and traffic sources. It does not read revenue data or information that identifies individual viewers.</p>
 <h2>How it is used</h2>
-<p>The data is used only to add translated titles and descriptions to the channel's own videos. It is not used for advertising, sold, or shared with third parties.</p>
+<p>The data is used only to add translated titles and descriptions to the channel's own videos and to understand how those videos perform so that future videos can be improved. It is not used for advertising, sold, or shared with third parties.</p>
 <h2>Storage</h2>
-<p>Video data is processed while the app runs and is not kept in a database. Run logs, which are public on GitHub, show only video IDs, language codes and error codes. The access credentials are stored as encrypted GitHub Actions secrets.</p>
+<p>Video details are processed while the app runs and are not kept in a database. A summary of the aggregate statistics is saved in the app's public GitHub repository. Run logs, which are public on GitHub, show only video IDs, language codes and error codes. The access credentials are stored as encrypted GitHub Actions secrets.</p>
 <h2>Visitors and viewers</h2>
-<p>The app does not collect information about viewers of the videos. This website sets no cookies of its own and has no analytics. It is hosted by GitHub, which may log visitor IP addresses under the <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">GitHub Privacy Statement</a>.</p>
+<p>The app does not collect information that identifies viewers of the videos. The statistics it reads are totals provided by YouTube. This website sets no cookies of its own and has no analytics. It is hosted by GitHub, which may log visitor IP addresses under the <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">GitHub Privacy Statement</a>.</p>
 <h2>Removing access</h2>
 <p>Access can be revoked at any time on the <a href="https://myaccount.google.com/permissions">Google security settings page</a>. Google's handling of data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 <h2>Google user data</h2>

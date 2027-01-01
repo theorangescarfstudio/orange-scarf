@@ -1,15 +1,21 @@
 name: stats
 on:
-  push: {branches: [analytics-api], paths: [engine/stats.py, .github/workflows/stats.yml]}
-permissions: {contents: read}
+  schedule: [{cron: "17 9 * * *"}]  # 매일 18:17 KST, 일요일 19:46 제작 전
+  workflow_dispatch:
+  push: {branches: [analytics-api, main], paths: [engine/stats.py, .github/workflows/stats.yml]}
+permissions: {contents: write}
 concurrency: stats
 jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 engine/stats.py check
+      - run: python3 engine/stats.py ${{ github.ref != 'refs/heads/main' && 'check' || '' }}
         env:
           YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}"
           YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}"
-          YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}"
+          YT_ANALYTICS_REFRESH_TOKEN: "${{ secrets.YT_ANALYTICS_REFRESH_TOKEN }}"
+      - if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "stats-bot"; git config user.email "stats-bot@users.noreply.github.com"
+          [ -f data/stats.json ] && git add data/stats.json; git diff --cached --quiet || (git commit -m "Update stats" && git pull --rebase && git push)

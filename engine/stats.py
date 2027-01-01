@@ -1,6 +1,7 @@
 """유튜브 분석 API로 공개된 편의 비공개 성적(유효 조회수, 시청 지속, 나라, 유입 경로)을 모아 data/stats.json에 저장.
 .github/workflows/stats.yml이 매일 실행. 수익 수치는 받지 않는다. `check`를 붙이면 저장하지 않고 권한만 확인한다.
-로그가 공개되므로 열쇠 값과 성적 값은 찍지 않는다."""
+로그가 공개되므로 열쇠 값과 성적 값은 찍지 않는다.
+읽기 전용 권한(yt-analytics.readonly, youtube.readonly)만 쓰며, 번역용 YT_REFRESH_TOKEN과 따로 둔다."""
 import os,json,sys,datetime as dt,urllib.parse,urllib.request,urllib.error
 from translate import CHANNEL,call,find
 OUT='data/stats.json'
@@ -14,16 +15,25 @@ def query(tok,vid,start,end,metrics,**k):
         raise RuntimeError(f'{x.code} {why}')
     h=[c['name'] for c in r.get('columnHeaders',[])]
     return [dict(zip(h,x)) for x in r.get('rows') or []]
-def collect(tok,vid,start,end):
+def drops(curve,length):
+    """시청 지속 곡선을 10% 간격으로 줄이고, 가장 많이 빠진 구간 셋을 초로 돌려준다."""
+    c=sorted((r['elapsedVideoTimeRatio'],r['audienceWatchRatio']) for r in curve)
+    if len(c)<20:return None
+    at=lambda x:min(c,key=lambda p:abs(p[0]-x))[1]
+    step=[(at(i/10)-at((i+1)/10),i) for i in range(10)]
+    return {'by_10pct':[round(at(i/10),3) for i in range(11)],
+     'biggest_drops':[{'from_sec':round(i*length/10,1),'to_sec':round((i+1)*length/10,1),'lost':round(d,3)} for d,i in sorted(step,reverse=True)[:3] if d>0]}
+def collect(tok,vid,start,end,length):
     q=lambda m,**k:query(tok,vid,start,end,m,**k)
-    t=q('views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained')
-    return {'total':t[0] if t else None,
-     'countries':q('views,engagedViews,averageViewDuration,averageViewPercentage',dimensions='country',sort='-views',maxResults=25),
-     'traffic':q('views,engagedViews,averageViewDuration',dimensions='insightTrafficSourceType',sort='-views'),
-     'retention':q('audienceWatchRatio,relativeRetentionPerformance',dimensions='elapsedVideoTimeRatio')}
+    t=q('views,engagedViews,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained')
+    return {'total':t[0] if t and t[0].get('views') else None,
+     'countries':q('views,engagedViews,averageViewDuration,averageViewPercentage',dimensions='country',sort='-views',maxResults=10),
+     'traffic':q('views,engagedViews',dimensions='insightTrafficSourceType',sort='-views')[:5],
+     'retention':drops(q('audienceWatchRatio',dimensions='elapsedVideoTimeRatio'),length)}
 def main(check=False):
-    S=[os.environ.get(k,'').strip() for k in('YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN')]
-    if not all(S):sys.exit('YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN 중 빠진 값이 있음')
+    S=[os.environ.get(k,'').strip() for k in('YT_CLIENT_ID','YT_CLIENT_SECRET','YT_ANALYTICS_REFRESH_TOKEN')]
+    if not S[2]:print('분석 권한이 아직 없어 건너뜀');return
+    if not all(S):sys.exit('YT_CLIENT_ID, YT_CLIENT_SECRET 중 빠진 값이 있음')
     a=call('https://oauth2.googleapis.com/token',dict(client_id=S[0],client_secret=S[1],refresh_token=S[2],grant_type='refresh_token'),form=True)
     tok=a['access_token'];print('권한 범위:',a.get('scope'))
     api=lambda p,**k:call('https://www.googleapis.com/youtube/v3/'+p+'?'+urllib.parse.urlencode(k),tok=tok)
@@ -41,7 +51,7 @@ def main(check=False):
         if not v:print(e['id'],'공개 영상 없음');continue
         # 분석 날짜는 태평양 시간 기준이라 공개일보다 하루 앞에서 시작한다
         start=(dt.datetime.fromisoformat(v['snippet']['publishedAt'].replace('Z','+00:00'))-dt.timedelta(days=1)).strftime('%Y-%m-%d')
-        try:r=collect(tok,v['id'],start,end)
+        try:r=collect(tok,v['id'],start,end,e['length_sec'])
         except RuntimeError as x:print(e['id'],'분석 요청 실패',x);bad=1;continue
         print(e['id'],v['id'],{k:(len(x) if isinstance(x,list) else bool(x)) for k,x in r.items()})
         # 집계 전 빈 응답이 이미 받은 값을 지우지 않게 한다
