@@ -22,4 +22,8 @@ if R:
         for k,v in r['attrs'].items():A.setdefault(k,{}).setdefault(str(v),[]).append(r['score'])
     for k,d in A.items():out['attributes'][k]=sorted([{'value':v,'n':len(s),'raw':round(sum(s)/len(s),3),'adjusted':round((sum(s)+K*g)/(len(s)+K),3),'vs_avg':round((sum(s)+K*g)/(len(s)+K)-g,3)} for v,s in d.items()],key=lambda x:-x['adjusted'])
     out['episodes']=sorted([{k:(round(r[k],3) if isinstance(r[k],float) else r[k]) for k in('id','score','views','ret','eng')} for r in R],key=lambda x:-x['score'])
+# 수익화 목표까지의 거리(어림값). 최근 90일에 공개한 편의 공개 조회수 합계라서 유튜브의 유효 조회수와 다르다.
+W=[e for e in E if e.get('published_at') and 0<=(now-dt.datetime.fromisoformat(e['published_at'])).total_seconds()<=90*86400 and (e.get('metrics') or {}).get('views')]
+tot=sum(e['metrics']['views'] for e in W);per=json.load(open('data/config.json'))['per_week']*90/7
+out['monetization']={'note':'공개 조회수 기준 어림값. 정확한 값은 스튜디오 수익 창출 탭','episodes_90d':len(W),'views_90d':tot,'avg_per_episode':round(tot/len(W)) if W else None,'goals':[{'name':n,'subscribers':s,'views_90d':v,'progress_pct':round(100*tot/v,2),'needed_per_episode':round(v/per)} for n,s,v in (('팬 후원·쇼핑',500,3_000_000),('광고(2027-02-01부터)',1000,20_000_000),('쇼츠 광고 유지',1000,10_000_000))]}
 json.dump(out,open('data/insights.json','w'),ensure_ascii=False,indent=1);print(json.dumps(out,ensure_ascii=False,indent=1)[:3000])
