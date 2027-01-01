@@ -1,0 +1,15 @@
+name: trends
+on:
+  schedule: [{cron: "23 8 * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 engine/trends.py
+        env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+      - run: |
+          git config user.name "trend-bot"; git config user.email "trend-bot@users.noreply.github.com"
+          git add data/trends; git diff --cached --quiet || (git commit -m "Update trends" && git pull --rebase && git push)
