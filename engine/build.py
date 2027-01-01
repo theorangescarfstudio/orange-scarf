@@ -1,5 +1,7 @@
 """사용법: python3 engine/build.py stills EP03 0 3 8 ...   (미리보기 -> episodes/EP03/preview.jpg)
-         python3 engine/build.py video  EP03 31 출력.mp4 (초 단위 길이, 소리 포함 완성본)"""
+         python3 engine/build.py video  EP03 31 출력.mp4 (초 단위 길이, 소리 포함 완성본)
+         python3 engine/build.py draft  EP03 31             (작은 시험 영상 draft.mp4 + 0.5초 간격 전체 장면표 draft.jpg)
+         python3 engine/build.py strip  EP03 4 7            (4~7초를 0.15초 간격으로 -> strip_4_7.jpg, 걷기와 물건 놓기 확인용)"""
 import sys,os,base64,subprocess,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
@@ -13,11 +15,24 @@ def part(a,z,out):
         get=page(p);f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate',str(FPS),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','18','-preset','veryfast','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],stdin=subprocess.PIPE)
         for i in range(a,z):f.stdin.write(get(i/FPS))
         f.stdin.close();assert f.wait()==0
-if mode=='stills':
+def sheet(ims,name,c):
+    from PIL import Image
+    w,h=ims[0].size;c=min(c,len(ims));s=Image.new('RGB',(c*(w+6),-(-len(ims)//c)*(h+6)))
+    for i,m in enumerate(ims):s.paste(m,(i%c*(w+6),i//c*(h+6)))
+    s.save(D+'/'+name);print(D+'/'+name)
+def shots(ts,size):
     from PIL import Image;import io
     with sync_playwright() as p:
-        get=page(p);ims=[Image.open(io.BytesIO(get(float(t)))).resize((324,576)) for t in sys.argv[3:]]
-    c=min(7,len(ims));s=Image.new('RGB',(c*330,-(-len(ims)//c)*582));[s.paste(m,(i%c*330,i//c*582)) for i,m in enumerate(ims)];s.save(D+'/preview.jpg');print(D+'/preview.jpg')
+        get=page(p);return [Image.open(io.BytesIO(get(t))).convert('RGB').resize(size) for t in ts]
+if mode=='stills':sheet(shots([float(t) for t in sys.argv[3:]],(324,576)),'preview.jpg',7)
+elif mode=='strip':
+    a,z=map(float,sys.argv[3:5]);sheet(shots([a+.15*i for i in range(int((z-a)/.15+1e-6)+1)],(324,576)),f'strip_{sys.argv[3]}_{sys.argv[4]}.jpg',7)
+elif mode=='draft':
+    n=int(float(sys.argv[3])*10);ims=shots([i/10 for i in range(n)],(360,640));o=D+'/draft.mp4'
+    f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','360x640','-framerate','10','-i','-','-c:v','libx264','-crf','26','-pix_fmt','yuv420p',o],stdin=subprocess.PIPE)
+    for m in ims:f.stdin.write(m.tobytes())
+    f.stdin.close();assert f.wait()==0;print(o)
+    sheet([m.resize((180,320)) for m in ims[::5]],'draft.jpg',10)
 else:
     n=int(float(sys.argv[3])*FPS);out=os.path.abspath(sys.argv[4]);W=tempfile.mkdtemp();h=n//2
     with ThreadPoolExecutor(2) as x:list(x.map(lambda a:part(*a),[(0,h,W+'/0.mp4'),(h,n,W+'/1.mp4')]))

@@ -1,3 +1,6 @@
 *.wav
 preview.jpg
 __pycache__/
+draft.mp4
+draft.jpg
+strip_*.jpg

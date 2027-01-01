@@ -16,7 +16,21 @@
    "source": "original"
   },
   "metrics": {},
-  "note": "v1(M2bTwBS7Ric)은 동작 수정 전 판. 성적 분석에서 제외"
+  "note": "v1(M2bTwBS7Ric)은 동작 수정 전 판. 성적 분석에서 제외",
+  "i18n": {
+   "es": {
+    "title": "Alguien sigue llenando mi mochila 🎒 #shorts #animation #motivation",
+    "description": "Cada \"luego\" es una piedra. Y alguien tiene que cargarla.\n¿Qué dejó en tu mochila tu yo de ayer?\n\n#discipline #mindset #stickman"
+   },
+   "pt": {
+    "title": "Alguém não para de encher minha mochila 🎒 #shorts #animation #motivation",
+    "description": "Cada \"depois\" é uma pedra. E alguém tem que carregar.\nO que o seu eu de ontem deixou na sua mochila?\n\n#discipline #mindset #stickman"
+   },
+   "hi": {
+    "title": "कोई मेरा बैग भरता जा रहा है 🎒 #shorts #animation #motivation",
+    "description": "हर \"बाद में\" एक पत्थर है। किसी न किसी को उसे उठाना ही पड़ता है।\nबीते कल के \"आप\" ने आपके बैग में क्या छोड़ा?\n\n#discipline #mindset #stickman"
+   }
+  }
  },
  {
   "id": "EP02",
