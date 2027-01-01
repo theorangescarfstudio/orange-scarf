@@ -1,7 +1,8 @@
 """사용법: python3 engine/build.py stills EP03 0 3 8 ...   (미리보기 -> episodes/EP03/preview.jpg)
          python3 engine/build.py video  EP03 31 출력.mp4 (초 단위 길이, 소리 포함 완성본)
          python3 engine/build.py draft  EP03 31             (작은 시험 영상 draft.mp4 + 0.5초 간격 전체 장면표 draft.jpg)
-         python3 engine/build.py strip  EP03 4 7            (4~7초를 0.15초 간격으로 -> strip_4_7.jpg, 걷기와 물건 놓기 확인용)"""
+         python3 engine/build.py strip  EP03 4 7            (4~7초를 0.15초 간격으로 -> strip_4_7.jpg, 걷기와 물건 놓기 확인용)
+         python3 engine/build.py series EP01 EP02 EP03 ...  (편마다 한 줄, 처음부터 끝까지 10장면 -> series.jpg, 5편 이어 보기용)"""
 import sys,os,base64,subprocess,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from playwright.sync_api import sync_playwright
@@ -33,6 +34,19 @@ elif mode=='draft':
     for m in ims:f.stdin.write(m.tobytes())
     f.stdin.close();assert f.wait()==0;print(o)
     sheet([m.resize((180,320)) for m in ims[::5]],'draft.jpg',10)
+elif mode=='series':
+    from PIL import Image,ImageDraw;import glob,io
+    ims=[]
+    for e in sys.argv[2:]:
+        # 이번 주 시험 영상이 있으면 그것을, 없으면 완성본(가장 최신 판)을 쓴다
+        v=([p for p in [f'episodes/{e}/draft.mp4'] if os.path.exists(p)] or sorted(glob.glob(f'videos/{e}_*.mp4'))[-1:])
+        if not v:sys.exit(f'{e}: 영상이 없음')
+        L=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',v[0]]))
+        for i in range(10):
+            m=Image.open(io.BytesIO(subprocess.check_output(['ffmpeg','-v','error','-ss',str(i*(L-.5)/9),'-i',v[0],'-frames:v','1','-vf','scale=180:320','-f','image2pipe','-c:v','png','-']))).convert('RGB')
+            if i==0:ImageDraw.Draw(m).text((6,302),e,fill='white',stroke_width=2,stroke_fill='black')
+            ims.append(m)
+    sheet(ims,'../../series.jpg',10)
 else:
     n=int(float(sys.argv[3])*FPS);out=os.path.abspath(sys.argv[4]);W=tempfile.mkdtemp();h=n//2
     with ThreadPoolExecutor(2) as x:list(x.map(lambda a:part(*a),[(0,h,W+'/0.mp4'),(h,n,W+'/1.mp4')]))

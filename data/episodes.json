@@ -13,7 +13,9 @@
    "characters": 1,
    "ending": "hopeful",
    "setting": "mountain",
-   "source": "original"
+   "source": "original",
+   "last_line": "message",
+   "info": "late"
   },
   "metrics": {},
   "note": "v1(M2bTwBS7Ric)은 동작 수정 전 판. 성적 분석에서 제외",
@@ -47,7 +49,9 @@
    "characters": 2,
    "ending": "rescue",
    "setting": "canyon",
-   "source": "original"
+   "source": "original",
+   "last_line": "message",
+   "info": "plain"
   },
   "metrics": {},
   "i18n": {
