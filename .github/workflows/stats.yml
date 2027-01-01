@@ -2,7 +2,7 @@ name: stats
 on:
   schedule: [{cron: "17 9 * * *"}]  # 매일 18:17 KST, 일요일 19:46 제작 전
   workflow_dispatch:
-  push: {branches: [analytics-api, main], paths: [engine/stats.py, .github/workflows/stats.yml]}
+  push: {branches: [main], paths: [engine/stats.py, .github/workflows/stats.yml]}
 permissions: {contents: write}
 concurrency: stats
 jobs:
