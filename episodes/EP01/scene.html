@@ -30,9 +30,9 @@ const ln=(p,w,c)=>{X.strokeStyle=c;X.lineWidth=w*cam.z;X.lineCap=X.lineJoin='rou
 function ik(a,b,l,s){const dx=b[0]-a[0],dy=b[1]-a[1];let d=Math.hypot(dx,dy)||1;const q=Math.min(d,2*l-.5);const h=Math.sqrt(l*l-q*q/4);const ux=dx/d,uy=dy/d;return[a[0]+ux*q/2+uy*h*s,a[1]+uy*q/2-ux*h*s]}
 function fig(o){const{x,y=null,dir=1,ph=0,walk=0,lean=0,kneel=0,col,scarf,a=1,t,hop=0,arms}=o;X.save();X.globalAlpha=a;
  const gy=f=>y===null?g(x+f):y,cr=Math.min(24,Math.abs(lean)*30);const hip=[x,gy(0)-L(146-cr+Math.abs(Math.sin(ph*2*Math.PI))*6*walk,78,kneel)];const ang=lean*dir;const sh=[hip[0]+Math.sin(ang)*118,hip[1]-Math.cos(ang)*118];
- const leg=k=>{const u=((ph+k/2)%1+1)%1;let fx=u<.5?L(46,-46,u*2):L(-46,46,(u-.5)*2),li=u<.5?0:Math.sin((u-.5)*2*Math.PI)*34;fx=L(k?-20:20,fx,walk)*dir;li*=walk;fx=L(fx,(k?-92:48)*dir,kneel);li=L(li,0,kneel)+hop*(k?50:8);const f=[x+fx,gy(fx)-6-li];return[hip,ik(hip,f,80,-dir),f]};
+ const leg=k=>{const u=((ph+k/2)%1+1)%1;let fx=u<.5?L(47.5,-47.5,u*2):L(-47.5,47.5,E((u-.5)*2)),li=u<.5?0:Math.sin((u-.5)*2*Math.PI)*34;fx=L(k?-20:20,fx,walk)*dir;li*=walk;fx=L(fx,(k?-92:48)*dir,kneel);li=L(li,0,kneel)+hop*(k?50:8);const f=[x+fx,gy(fx)-6-li];return[hip,ik(hip,f,80,dir),f]};
  const hd=[sh[0]+Math.sin(ang*1.25+(o.nod||0)*dir)*56,sh[1]-Math.cos(ang*1.25+(o.nod||0)*dir)*56];
- const arm=k=>{let h;if(arms&&arms[k])h=arms[k](sh,hip);else{const s=Math.sin(ph*2*Math.PI+(k?Math.PI:0))*.55*walk;h=[sh[0]+Math.sin(s*dir+ang*.3)*104,sh[1]+Math.cos(s)*104]}return[sh,ik(sh,h,62,dir),h]};
+ const arm=k=>{let h;if(arms&&arms[k])h=arms[k](sh,hip);else{const s=(k?1:-1)*Math.cos(ph*2*Math.PI)*.5*walk;h=[sh[0]+Math.sin(s*dir+ang*.3)*104,sh[1]+Math.cos(s)*104]}return[sh,ik(sh,h,62,-dir),h]};
  if(o.glow){X.shadowColor=o.glow;X.shadowBlur=34}
  const dim=o.dim||col;ln(leg(1),19,dim);ln(arm(1),16,dim);if(o.sack)o.sack(sh,hip,ang);ln([hip,sh],23,col);ln(leg(0),19,col);
  X.fillStyle=col;X.beginPath();X.arc(sx(hd[0]),sy(hd[1]),36*cam.z,0,7);X.fill();
@@ -60,11 +60,11 @@ function draw(t){cam=camera(t);const k=bg(t);ground(k);const h=hx(t),n=load(t),k
  S.drops.forEach((d,i)=>{const t0=TOSS+i*TSTEP,q=(t-t0)/.62;if(q>=1){const p=stepTop(i);stone(p.x,p.y+40,.86,0,'DONE',true,i*11);}});
  const fadeT=t>CLIMB?1-rmp(t,CLIMB+4.1*CS,CLIMB+4.9*CS):1;if(drop>=1&&fadeT>0){const q=t>16.4?TD.bag:{x:sg[0],y:sg[1]};X.save();X.globalAlpha=t>23.1?1-rmp(t,23.1,23.6):1;sack(q.x,q.y,r,0);X.restore()}
  // 어제의 나
- const ga=1-rmp(t,GONE-.9,GONE),rv=rmp(t,REV-.5,REV+.2);let gh;if(ga>0){const gx=h-L(365,425,rv);const thr=S.drops.map(d=>t-d[0]).find(q=>q>-.5&&q<.45);gh=fig({x:gx,ph:h/150,walk:t<FALL?1:1-rmp(t,FALL,FALL+.3),lean:.08,col:mix('#3c4a6e','#a9c0ea',rv),dim:mix('#2b3654','#7f95c0',rv),scarf:mix('#4b5878','#ff8a3d',rv),a:ga*.95,t,glow:rv>0?`rgba(130,170,255,${rv})`:null,
+ const ga=1-rmp(t,GONE-.9,GONE),rv=rmp(t,REV-.5,REV+.2);let gh;if(ga>0){const gx=h-L(365,425,rv);const thr=S.drops.map(d=>t-d[0]).find(q=>q>-.5&&q<.45);gh=fig({x:gx,ph:h/190,walk:t<FALL?1:1-rmp(t,FALL,FALL+.3),lean:.08,col:mix('#3c4a6e','#a9c0ea',rv),dim:mix('#2b3654','#7f95c0',rv),scarf:mix('#4b5878','#ff8a3d',rv),a:ga*.95,t,glow:rv>0?`rgba(130,170,255,${rv})`:null,
    arms:thr!==undefined?[s=>{const q=(thr+.5)/.95;return[s[0]+Math.sin(L(-2.4,1.6,E(q)))*112,s[1]-Math.cos(L(-2.4,1.6,E(q)))*112]},null]:rv>0?[s=>[s[0]+62,s[1]+L(104,50,rv)],s=>[s[0]-62,s[1]+L(104,50,rv)]]:null});
   label('?',gx,g(gx)-385,(1-rv)*rmp(t,.1,.4),'#8fa0c8');label('YESTERDAY',gx,g(gx)-385,rv*ga,'#a9c0ea')}
  // 내일의 나
- const ta=rmp(t,17.05,17.6);if(ta>0){const p=tomP(t),win=rmp(t,CLIMB+7*CS,CLIMB+7*CS+.5);fig({x:p.x,y:p.y,ph:p.x/150,walk:p.w||0,lean:.05+p.h*.18,hop:p.h,col:'#ffe2a6',dim:'#d9ac62',scarf:'#ff8a3d',a:ta*L(.72,1,rmp(t,CLIMB,CLIMB+2)),t,glow:'rgba(255,190,90,.9)',nod:-.18*(1-win),arms:p.w?null:[s=>[s[0]+L(26,70,win),s[1]+L(103,-98,win)],s=>[s[0]-L(26,70,win),s[1]+L(103,-98,win)]]});label('TOMORROW',p.x+10,p.y-385,ta*(1-rmp(t,CLIMB,CLIMB+.5)),'#ffd48a')}
+ const ta=rmp(t,17.05,17.6);if(ta>0){const p=tomP(t),win=rmp(t,CLIMB+7*CS,CLIMB+7*CS+.5);fig({x:p.x,y:p.y,ph:p.x/190,walk:p.w||0,lean:.05+p.h*.18,hop:p.h,col:'#ffe2a6',dim:'#d9ac62',scarf:'#ff8a3d',a:ta*L(.72,1,rmp(t,CLIMB,CLIMB+2)),t,glow:'rgba(255,190,90,.9)',nod:-.18*(1-win),arms:p.w?null:[s=>[s[0]+L(26,70,win),s[1]+L(103,-98,win)],s=>[s[0]-L(26,70,win),s[1]+L(103,-98,win)]]});label('TOMORROW',p.x+10,p.y-385,ta*(1-rmp(t,CLIMB,CLIMB+.5)),'#ffd48a')}
  // 오늘의 나
  const lw=n/6;let A=null,sk=.66;const mp=(a,b,k)=>[L(a[0],b[0],k),L(a[1],b[1],k)];
  if(t>=TOSS&&t<TOSS+5*TSTEP+.8){const u=TD.u,x=TD.x,y=TD.y,T=stepTop(TD.i),G=[TD.bag.x+34,TD.bag.y-r*.78],F=[x+80,y-176],P=[T.x,T.y+40];
@@ -72,7 +72,7 @@ function draw(t){cam=camera(t);const k=bg(t);ground(k);const h=hx(t),n=load(t),k
   else if(u<.62){const a=E((u-.36)/.26);const m=mp(F,P,a);m[1]-=Math.sin(a*Math.PI)*14;sk=L(.66,.86,a);A={dir:1,lean:L(.08,.84,a),kneel:.24*a,hand:[m[0]-40*a,m[1]-6],b:m,done:a>.8}}
   else if(u<.8){const a=1-E((u-.62)/.16);A={dir:1,lean:L(.06,.84,a),kneel:.24*a,hand:mp([x+32,y-150],[P[0]-40,P[1]-10],a),b:null}}}
  const wait=rmp(t,23.3,23.8);if(t>23.3)A={dir:-1,lean:.3*wait,kneel:.25*wait,hand:mp([TD.x-30,TD.y-150],[TD.x-112,TD.y-120],wait),b:null};
- const LT=t>16.4,me=fig({x:LT?TD.x:h,y:LT?TD.y:null,a:fadeT,dir:A?A.dir:dir,hop:TD.hop*.5,ph:(LT?TD.x:h)/150,walk:t<FALL?1:LT?TD.walk:0,kneel:A?A.kneel:kn,lean:A?A.lean:t<FALL?L(.1,.74,lw):L(.74,t<16.3?.34:.05,rmp(t,FALL+.3,FALL+1.2))*(t>16.3?L(1,.3,rmp(t,16.3,17)):1),nod:A?0:kn*.5*(turn?0:1),col:'#ffffff',dim:'#aab4cc',scarf:'#ff8a3d',t,
+ const LT=t>16.4,me=fig({x:LT?TD.x:h,y:LT?TD.y:null,a:fadeT,dir:A?A.dir:dir,hop:TD.hop*.5,ph:(LT?TD.x:h)/190,walk:t<FALL?1:LT?TD.walk:0,kneel:A?A.kneel:kn,lean:A?A.lean:t<FALL?L(.1,.74,lw):L(.74,t<16.3?.34:.05,rmp(t,FALL+.3,FALL+1.2))*(t>16.3?L(1,.3,rmp(t,16.3,17)):1),nod:A?0:kn*.5*(turn?0:1),col:'#ffffff',dim:'#aab4cc',scarf:'#ff8a3d',t,
   arms:t<FALL?[s=>[s[0]+20,s[1]+L(60,46,lw)],s=>[s[0]+34,s[1]+66]]:A?[q=>A.hand,q=>[A.hand[0]+12,A.hand[1]+12]]:null,
   sack:drop<1?(s,hp,a)=>{const m=[(s[0]+hp[0])/2,(s[1]+hp[1])/2];const p=[m[0]-Math.cos(a)*(r*.95+4),m[1]-Math.sin(a)*(r*.95)-r*.25];sack(L(p[0],sg[0],drop),L(p[1],sg[1],drop),r,L(a*.5,0,drop));if(drop<.3)ln([[s[0]-4,s[1]+4],[p[0]+r*.4,p[1]-r*.55]],9,'#d19a68')}:null});
  label('TODAY',TD.x,TD.y-385,rmp(t,16.5,17)*(1-rmp(t,20,20.3)+rmp(t,23.3,23.5))*(1-rmp(t,CLIMB,CLIMB+.5)),'#fff');

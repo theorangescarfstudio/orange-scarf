@@ -6,10 +6,10 @@ const RED='#ff5266',ORG='#ff8a3d';
 const CAP=[[0,2.7,[['WHO CROSSES','#fff'],['FIRST?','#ffb35c']]],[3.1,5.7,[['ONE SKIPPED','#fff'],['EVERYTHING.','#ff7d8a']]],[6.1,9.1,[['ONE SKIPPED','#fff'],['NOTHING.','#ffb35c']]],[12.6,15.6,[['THEN THE STORM','#fff'],['CAME.','#9fc3ff']]],[17.3,20.1,[['HE DIDN\u2019T SAY','#fff'],['\u201CI TOLD YOU SO.\u201D','#ffb35c']]],[21.0,23.9,[['HE HANDED HIM','#fff'],['A STONE.','#ffb35c']]],[26.2,END+1,[['FAST GETS YOU AHEAD.','#fff'],['SOLID GETS YOU ACROSS.','#ffe2a6']]]];
 // ---- 움직임
 function solid(t){if(t<N8){const c=Math.max(0,(t-T0)/P),n=Math.floor(c),u=t<T0?0:c-n;const st=E((u-.27)/.15),go=E((u-.68)/.32);return{x:BW*n-80+25*st+125*go,n,u,base:BW*n-80+BW*go,walk:Math.max(cl((u-.27)*16)*cl((.42-u)*16),cl((u-.67)*14)*cl((1-u)*14))}}
- let x=1120;x+=45*rmp(t,TF,CATCH-.1);x=L(x,1000,rmp(t,PULL,PULL+.8));x+=45*rmp(t,22.3,22.6)+150*rmp(t,22.95,23.5);let w=rmp(t,WALK,WALK+.2)*(1-rmp(t,26.6,26.9));w=Math.max(w,cl((t-22.3)*9)*cl((22.62-t)*9),cl((t-22.95)*9)*cl((23.52-t)*9));if(t>WALK)x=1195+cl((t-WALK)/2.9)*295;return{x,n:8,u:0,base:1120,walk:w}}
+ let x=1120;x+=15*rmp(t,TF,CATCH-.1);x=L(x,1050,rmp(t,PULL+.1,PULL+.75));x+=150*rmp(t,22.95,23.5);let w=rmp(t,WALK,WALK+.2)*(1-rmp(t,26.6,26.9));w=Math.max(w,cl((t-22.95)*9)*cl((23.52-t)*9));if(t>WALK)x=1200+cl((t-WALK)/2.9)*290;return{x,n:8,u:0,base:1120,walk:w}}
 const FX=1268;
 function fast(t){let x=-240,y=UP,walk=0;if(t<LAUGH){x=-240+1330*Math.pow(cl((t-.25)/(LAUGH-.55)),.92);walk=cl((t-.25)*6)*cl((LAUGH-.3-t)*5)}else if(t<TF){const k=cl((t-STORM-.5)/(TF-STORM-.5));x=1090+(FX-1090)*k;walk=k>0?1:0}
- else{x=FX;if(t<CATCH){y=UP+(354-UP)*Math.pow((t-TF)/(CATCH-TF),2)}else y=354+14*Math.exp(-(t-CATCH)*3)*Math.sin((t-CATCH)*12);x=L(FX,1252,rmp(t,TF,CATCH));if(t>PULL){const k=rmp(t,PULL,PULL+.85);x=L(1252,1120,k);y=L(354,0,k)-Math.sin(k*Math.PI)*70}x+=25*rmp(t,21.95,22.2)+45*rmp(t,22.6,22.66)*0;if(t>22.85)x=L(1145,1295,rmp(t,22.85,23.4));walk=Math.max(walk,cl((t-21.93)*9)*cl((22.22-t)*9),cl((t-22.85)*9)*cl((23.42-t)*9));if(t>WALK){const k=cl((t-WALK)/2.9);x=1295+k*315;walk=rmp(t,WALK,WALK+.2)*(1-rmp(t,26.6,26.9))}}return{x,y,walk}}
+ else{x=FX;if(t<CATCH){y=UP+(354-UP)*Math.pow((t-TF)/(CATCH-TF),2)}else y=354+14*Math.exp(-(t-CATCH)*3)*Math.sin((t-CATCH)*12);x=L(FX,1252,rmp(t,TF,CATCH));if(t>PULL){const k=rmp(t,PULL,PULL+.85);x=L(1252,1145,k);y=L(354,0,k)-Math.sin(k*Math.PI)*70}if(t>22.85)x=L(1145,1295,rmp(t,22.85,23.4));walk=Math.max(walk,cl((t-22.85)*9)*cl((23.42-t)*9));if(t>WALK){const k=cl((t-WALK)/2.9);x=1295+k*315;walk=rmp(t,WALK,WALK+.2)*(1-rmp(t,26.6,26.9))}}return{x,y,walk}}
 const PN=14,PX=i=>-200+i*114+57;const pfall=i=>BREAK+2.7*Math.pow(i/12.2,.8);
 const blockT=i=>i<8?T0+P*(i+.55):i===8?B9:B10;
 function camera(t){const K=[[0,{x:150,y:-205,z:.9}],[2.6,{x:260,y:-205,z:.88}],[5.6,{x:640,y:-60,z:.64}],[9.2,{x:720,y:-60,z:.63}],[10.2,{x:960,y:-470,z:1.05}],[11.9,{x:975,y:-470,z:1.1}],[13,{x:760,y:-60,z:.62}],[16,{x:860,y:-60,z:.66}],[17,{x:1185,y:-10,z:1.2}],[20,{x:1180,y:0,z:1.3}],[21.3,{x:1130,y:-50,z:1.0}],[24,{x:1180,y:-50,z:.95}],[27,{x:1270,y:-70,z:.82}],[31,{x:1235,y:-80,z:.76}]];
@@ -52,7 +52,7 @@ function draw(t){cam=camera(t);const e=bg(t);e.t=t;const S=solid(t),F=fast(t);
  // 꾸준이
  const c=S.u,kn=t>TF-.1&&t<PULL+.7?rmp(t,TF,CATCH-.1)*(1-rmp(t,PULL+.15,PULL+.75)):0;let arms=null;const lift=t<N8&&t>T0?c:null;
  // 돌 수레
- const left=t<N8?10-S.n-(c>.12?1:0):t<21.2?2:t<22.1?1:0;const px=Math.min(S.base-165,t>N8?955-0:1e9,t>PULL?835:1e9);if(t<WALK+3){const q=[[0,0],[1,0],[2,0],[.5,1],[1.5,1],[1,2],[0,2],[2,1],[.5,2],[1.4,3]];for(let i=0;i<Math.min(left,6);i++){const o=q[i];X.save();X.translate(sx(px-60+o[0]*56),sy(-30-o[1]*42));X.scale(cam.z,cam.z);X.fillStyle=['#b39b80','#a08771','#c4ad92'][i%3];rr(-27,-20,54,40,8);X.fill();X.strokeStyle='#e5d3b8';X.lineWidth=3;X.stroke();X.restore()}ln([[px-95,-6],[px+95,-6],[px+112,-22]],9,'#8b5a3c')}
+ const left=t<N8?10-S.n-(c>.12?1:0):t<21.2?2:t<22.1?1:0;const px=Math.min(S.base-165,955)-75*rmp(t,PULL,PULL+.7);if(t<WALK+3){const q=[[0,0],[1,0],[2,0],[.5,1],[1.5,1],[1,2],[0,2],[2,1],[.5,2],[1.4,3]];for(let i=0;i<Math.min(left,6);i++){const o=q[i];X.save();X.translate(sx(px-60+o[0]*56),sy(-30-o[1]*42));X.scale(cam.z,cam.z);X.fillStyle=['#b39b80','#a08771','#c4ad92'][i%3];rr(-27,-20,54,40,8);X.fill();X.strokeStyle='#e5d3b8';X.lineWidth=3;X.stroke();X.restore()}ln([[px-95,-6],[px+95,-6],[px+112,-22]],9,'#8b5a3c')}
  let SA=null,ssc=.72;const TX=BW*S.n+75;if(lift!==null&&c<.7){SA=c<.27?pickUp(c/.27,S.x,px+62):c<.42?{dir:1,lean:.1,kneel:0,hand:[S.x+78,-172],b:[S.x+78,-172]}:c<.55?putDown((c-.42)/.13,S.x,TX):rise((c-.57)/.13,S.x,TX);ssc=c<.42?.72:L(.72,1,E((c-.42)/.13))}
  if(t>21.12&&t<21.5)SA=pickUp((t-21.12)/.38,S.x,px+62);if(t>22&&t<22.35)SA=pickUp((t-22)/.35,S.x,px+62);if(t>=22.35&&t<22.62)SA={dir:1,lean:.1,kneel:0,hand:[S.x+78,-172],b:[S.x+78,-172]};
  if(SA&&kn===0)arms=two(SA)
@@ -60,7 +60,7 @@ function draw(t){cam=camera(t);const e=bg(t);e.t=t;const S=solid(t),F=fast(t);
  for(const q of[21.5,22.62])if(t>=q&&t<q+.28){const w=1-E((t-q-.14)/.14);arms=[s=>[s[0]+L(30,78,w),s[1]+L(104,92,w)],s=>[s[0]+L(10,92,w),s[1]+L(108,104,w)]]}
  
  const fin=rmp(t,27,27.6);
- const me=fig({x:S.x,y:0,ph:S.x/150,dir:SA&&kn===0?SA.dir:1,walk:S.walk,kneel:SA&&kn===0?SA.kneel:kn,lean:(SA&&kn===0?SA.lean:L(.08,.95,kn))+e.s*.06,col:'#fff',dim:'#b6bccd',scarf:ORG,t:t*(1+e.s),arms,nod:-.1*fin});
+ const me=fig({x:S.x,y:0,ph:S.x/190,dir:SA&&kn===0?SA.dir:1,walk:S.walk,kneel:SA&&kn===0?SA.kneel:kn,lean:(SA&&kn===0?SA.lean:L(.08,.95,kn))+e.s*.06,col:'#fff',dim:'#b6bccd',scarf:ORG,t:t*(1+e.s),arms,nod:-.1*fin});
  // 빠른이
  let fa=null,dir=1,ln2=.16*F.walk+.03,nod=0;
  if(t<LAUGH&&F.walk>.1){const q=Math.sin(F.x/114*6.28);fa=[s=>[s[0]+78,s[1]+70+q*26],s=>[s[0]+60,s[1]+82-q*26]]}
@@ -77,7 +77,7 @@ function draw(t){cam=camera(t);const e=bg(t);e.t=t;const S=solid(t),F=fast(t);
  if(FA){dir=FA.dir;ln2=FA.lean;fk=FA.kneel;fa=two(FA)}
  if(t>27)fa=[s=>[s[0]+L(26,66,fin),s[1]+L(103,-100,fin)],s=>[s[0]-L(26,66,fin),s[1]+L(103,-100,fin)]];
  const swing=t>=TF&&t<PULL?Math.sin((t-CATCH)*3.2)*16*Math.exp(-(Math.max(0,t-CATCH))*.5):0;
- const fr=fig({x:F.x+swing,y:F.y,dir,ph:F.x/150,walk:F.walk,kneel:fk,lean:ln2,nod,hop:t>=TF&&t<PULL+.4?.35:0,col:'#ffd3d8',dim:'#c9949c',scarf:RED,t:t*(1+e.s),arms:fa});
+ const fr=fig({x:F.x+swing,y:F.y,dir,ph:F.x/190,walk:F.walk,kneel:fk,lean:ln2,nod,hop:t>=TF&&t<PULL+.4?.35:0,col:'#ffd3d8',dim:'#c9949c',scarf:RED,t:t*(1+e.s),arms:fa});
  // 손에 든 돌
  if(kn===0)show(SA,S.n,ssc);show(FA,8,fsc);
  for(const q of[21.5,22.62]){const z=q<22?.28:.23;if(t>=q&&t<q+z){const k=E((t-q)/z),x0=S.x+78,x1=k<.5?x0:F.x+78;const p=k<.5?[L(x0,(S.x+F.x)/2+10,k*2),-172]:[L((S.x+F.x)/2+10,x1,(k-.5)*2),-172];block(p[0],p[1],0,.72,8)}}

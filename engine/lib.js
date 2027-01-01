@@ -5,9 +5,9 @@ const ln=(p,w,c)=>{X.strokeStyle=c;X.lineWidth=w*cam.z;X.lineCap=X.lineJoin='rou
 function ik(a,b,l,s){const dx=b[0]-a[0],dy=b[1]-a[1];let d=Math.hypot(dx,dy)||1;const q=Math.min(d,2*l-.5);const h=Math.sqrt(l*l-q*q/4);const ux=dx/d,uy=dy/d;return[a[0]+ux*q/2+uy*h*s,a[1]+uy*q/2-ux*h*s]}
 function fig(o){const{x,y=null,dir=1,ph=0,walk=0,lean=0,kneel=0,col,scarf,a=1,t,hop=0,arms}=o;X.save();X.globalAlpha=a;
  const gy=f=>y===null?g(x+f):y,cr=Math.min(24,Math.abs(lean)*30);const hip=[x,gy(0)-L(146-cr+Math.abs(Math.sin(ph*2*Math.PI))*6*walk,78,kneel)];const ang=lean*dir;const sh=[hip[0]+Math.sin(ang)*118,hip[1]-Math.cos(ang)*118];
- const leg=k=>{const u=((ph+k/2)%1+1)%1;let fx=u<.5?L(46,-46,u*2):L(-46,46,(u-.5)*2),li=u<.5?0:Math.sin((u-.5)*2*Math.PI)*34;fx=L(k?-20:20,fx,walk)*dir;li*=walk;fx=L(fx,(k?-92:48)*dir,kneel);li=L(li,0,kneel)+hop*(k?50:8);const f=[x+fx,gy(fx)-6-li];return[hip,ik(hip,f,80,-dir),f]};
+ const leg=k=>{const u=((ph+k/2)%1+1)%1;let fx=u<.5?L(47.5,-47.5,u*2):L(-47.5,47.5,E((u-.5)*2)),li=u<.5?0:Math.sin((u-.5)*2*Math.PI)*34;fx=L(k?-20:20,fx,walk)*dir;li*=walk;fx=L(fx,(k?-92:48)*dir,kneel);li=L(li,0,kneel)+hop*(k?50:8);const f=[x+fx,gy(fx)-6-li];return[hip,ik(hip,f,80,dir),f]};
  const hd=[sh[0]+Math.sin(ang*1.25+(o.nod||0)*dir)*56,sh[1]-Math.cos(ang*1.25+(o.nod||0)*dir)*56];
- const arm=k=>{let h;if(arms&&arms[k])h=arms[k](sh,hip);else{const s=Math.sin(ph*2*Math.PI+(k?Math.PI:0))*.55*walk;h=[sh[0]+Math.sin(s*dir+ang*.3)*104,sh[1]+Math.cos(s)*104]}return[sh,ik(sh,h,62,dir),h]};
+ const arm=k=>{let h;if(arms&&arms[k])h=arms[k](sh,hip);else{const s=(k?1:-1)*Math.cos(ph*2*Math.PI)*.5*walk;h=[sh[0]+Math.sin(s*dir+ang*.3)*104,sh[1]+Math.cos(s)*104]}return[sh,ik(sh,h,62,-dir),h]};
  if(o.glow){X.shadowColor=o.glow;X.shadowBlur=34}
  const dim=o.dim||col;ln(leg(1),19,dim);ln(arm(1),16,dim);if(o.sack)o.sack(sh,hip,ang);ln([hip,sh],23,col);ln(leg(0),19,col);
  X.fillStyle=col;X.beginPath();X.arc(sx(hd[0]),sy(hd[1]),36*cam.z,0,7);X.fill();
