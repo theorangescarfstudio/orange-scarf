@@ -2,6 +2,7 @@ name: trends
 on:
   schedule: [{cron: "23 8 * * *"}]
   workflow_dispatch:
+  push: {paths: [data/trend_queries.json]}
 permissions: {contents: write}
 jobs:
   collect:
