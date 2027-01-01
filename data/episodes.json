@@ -49,6 +49,20 @@
    "setting": "canyon",
    "source": "original"
   },
-  "metrics": {}
+  "metrics": {},
+  "i18n": {
+   "es": {
+    "title": "Rápido vs. firme: ¿quién cruza primero? 🌉 #shorts #animation #discipline",
+    "description": "Uno se lo saltó todo. El otro no se saltó nada.\nY entonces llegó la tormenta.\n\nLo rápido te adelanta. Lo firme te lleva al otro lado.\n\n#mindset #motivation #stickman"
+   },
+   "pt": {
+    "title": "Rápido vs. firme: quem atravessa primeiro? 🌉 #shorts #animation #discipline",
+    "description": "Um pulou tudo. O outro não pulou nada.\nE então veio a tempestade.\n\nA pressa te põe na frente. A firmeza te leva até o outro lado.\n\n#mindset #motivation #stickman"
+   },
+   "hi": {
+    "title": "तेज़ या मज़बूत: पहले पार कौन पहुँचेगा? 🌉 #shorts #animation #discipline",
+    "description": "एक ने सब कुछ छोड़ दिया। दूसरे ने कुछ भी नहीं छोड़ा।\nफिर तूफ़ान आया।\n\nतेज़ी आपको आगे ले जाती है। मज़बूती आपको पार ले जाती है।\n\n#mindset #motivation #stickman"
+   }
+  }
  }
 ]

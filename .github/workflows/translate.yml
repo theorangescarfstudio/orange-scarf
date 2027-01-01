@@ -1,0 +1,17 @@
+name: translate
+on:
+  schedule: [{cron: "47 16 * * *"}]  # 매일 01:47 KST, 01:00 공개 뒤
+  workflow_dispatch:
+  push: {paths: [data/episodes.json, engine/translate.py]}
+permissions: {contents: read}
+concurrency: translate
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 engine/translate.py
+        env:
+          YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}"
+          YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}"
+          YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}"
