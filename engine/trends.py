@@ -12,6 +12,9 @@ CC={c:r for r,v in CC.items() for c in v.split()}
 def region(country,regs):
     """채널이 나라를 밝혔으면 그 나라(네 지역 밖이면 other), 아니면 찾은 검색어의 지역."""
     return CC.get(country,'other') if country else sorted(regs)[0] if regs else 'unknown'
+def own(title,queries):
+    """제목의 구조 중 검색어가 시켜서 나온 것은 뺀다. 'who wins'로 찾은 영상에 대결이 많은 것은 유행이 아니라 검색 결과다."""
+    return [k for k in classify(title) if not all(k in classify(q) for q in queries)]
 def summarize(T,old):
     """구조별로 지역마다 영상, 채널 수를 세고 새로움을 잰다. 한 지역에서 3개 채널 이상이어야 그 지역에서 뜬다고 본다."""
     out=[];named=[x for x in T if x['structures']];new=[x for x in named if x['age_days']<=5];prev=[x for x in named if x['age_days']>5]
@@ -57,7 +60,7 @@ def main():
     for q,r,k in Q:
         try:
             for it in api('search',part='id',q=q,type='video',videoDuration='short',order='viewCount',publishedAfter=after,maxResults=50,**k)['items']:
-                f=found.setdefault(it['id']['videoId'],{'q':q,'r':set()})
+                f=found.setdefault(it['id']['videoId'],{'q':[],'r':set()});f['q'].append(q)
                 if r:f['r'].add(r)
         except Exception as e:fail+=1;print('검색 실패',q,type(e).__name__,getattr(e,'code',''))
     if fail>len(Q)/4:sys.exit(f'검색 {fail}/{len(Q)}개 실패. 표본이 치우치므로 기존 파일을 유지함')
@@ -71,7 +74,7 @@ def main():
         n=int(v['statistics'].get('viewCount',0));L=secs(v['contentDetails'].get('duration'));t=v['snippet']
         if n<30000 or not 5<=L<=180:continue
         h=max(24,(now-dt.datetime.fromisoformat(t['publishedAt'].replace('Z','+00:00'))).total_seconds()/3600);sub,cc=H.get(t['channelId'],(0,None));f=found[v['id']]
-        T.append({'id':v['id'],'title':t['title'],'channel':t['channelTitle'],'country':cc,'region':region(cc,f['r']),'subs':sub,'views':n,'likes':int(v['statistics'].get('likeCount',0)),'length':L,'age_days':round(h/24,1),'views_per_hour':round(n/h),'score':round(math.log10(n/h+1)+math.log10(n/(sub+1000)+1),2),'structures':classify(t['title']),'query':f['q']})
+        T.append({'id':v['id'],'title':t['title'],'channel':t['channelTitle'],'country':cc,'region':region(cc,f['r']),'subs':sub,'views':n,'likes':int(v['statistics'].get('likeCount',0)),'length':L,'age_days':round(h/24,1),'views_per_hour':round(n/h),'score':round(math.log10(n/h+1)+math.log10(n/(sub+1000)+1),2),'structures':own(t['title'],f['q']),'query':f['q'][0]})
     if not T:sys.exit('수집 결과가 없어 기존 파일을 유지함')
     T.sort(key=lambda x:-x['score'])
     basis=[VERSION,sorted(q for q,_,_ in Q)];old=None

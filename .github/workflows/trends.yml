@@ -2,7 +2,7 @@ name: trends
 on:
   schedule: [{cron: "23 8 * * *"}]
   workflow_dispatch:
-  push: {paths: [data/trend_queries.json]}
+  # 검색 한도가 하루 100회라 푸시로는 돌리지 않는다. 하루 한 번(17:23 KST, 한도가 새로 차는 17:00 뒤)과 수동 한 번까지.
 permissions: {contents: write}
 jobs:
   collect:
