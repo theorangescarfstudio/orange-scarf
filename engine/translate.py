@@ -38,7 +38,8 @@ def main():
     S=[os.environ.get(k,'').strip() for k in('YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN')]
     if not any(S):print('유튜브 권한이 아직 없어 건너뜀');return
     if not all(S):sys.exit('YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN 중 빠진 값이 있음')
-    tok=call('https://oauth2.googleapis.com/token',dict(client_id=S[0],client_secret=S[1],refresh_token=S[2],grant_type='refresh_token'),form=True)['access_token']
+    a=call('https://oauth2.googleapis.com/token',dict(client_id=S[0],client_secret=S[1],refresh_token=S[2],grant_type='refresh_token'),form=True)
+    tok=a['access_token'];print('권한 범위:',a.get('scope'))
     api=lambda p,**k:call('https://www.googleapis.com/youtube/v3/'+p+'?'+urllib.parse.urlencode(k),tok=tok)
     me=api('channels',part='id,contentDetails',mine='true').get('items',[])
     if [c['id'] for c in me]!=[CHANNEL]:sys.exit('권한을 준 채널이 Orange Scarf Stories가 아님')
