@@ -1,6 +1,39 @@
 [
- {"id":"EP01","title":"Someone Keeps Filling My Bag","youtube_id":"M2bTwBS7Ric","published_at":"2027-01-02T02:20:00+09:00","length_sec":31,"via":"manual",
-  "attrs":{"hook":"mystery","theme":"procrastination","structure":"reveal","characters":1,"ending":"hopeful","setting":"mountain","source":"original"},"metrics":{}},
- {"id":"EP02","title":"Fast vs Solid: Who Crosses First?","youtube_id":null,"published_at":"2027-01-03T01:00:00+09:00","length_sec":31,"via":"metricool:498059391",
-  "attrs":{"hook":"question","theme":"patience","structure":"versus","characters":2,"ending":"rescue","setting":"canyon","source":"original"},"metrics":{}}
+ {
+  "id": "EP01",
+  "title": "Someone Keeps Filling My Bag",
+  "youtube_id": null,
+  "published_at": "2027-01-02T11:00:00+09:00",
+  "length_sec": 31.5,
+  "via": "metricool",
+  "attrs": {
+   "hook": "mystery",
+   "theme": "procrastination",
+   "structure": "reveal",
+   "characters": 1,
+   "ending": "hopeful",
+   "setting": "mountain",
+   "source": "original"
+  },
+  "metrics": {},
+  "note": "v1(M2bTwBS7Ric)은 동작 수정 전 판. 성적 분석에서 제외"
+ },
+ {
+  "id": "EP02",
+  "title": "Fast vs Solid: Who Crosses First?",
+  "youtube_id": null,
+  "published_at": "2027-01-03T01:00:00+09:00",
+  "length_sec": 31,
+  "via": "metricool:498059391",
+  "attrs": {
+   "hook": "question",
+   "theme": "patience",
+   "structure": "versus",
+   "characters": 2,
+   "ending": "rescue",
+   "setting": "canyon",
+   "source": "original"
+  },
+  "metrics": {}
+ }
 ]

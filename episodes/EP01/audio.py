@@ -1,8 +1,8 @@
 import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-SR=48000;END=31;N=SR*END;rng=np.random.default_rng(3);dry=np.zeros(N);wet=np.zeros(N)
-drops=[.7,2.5,4.2,5.7,7.0,8.1];FALL=10.4;REV=12.9;TOSS=17.6;CL=23.2;CS=.52
+SR=48000;END=31.5;N=int(SR*END);rng=np.random.default_rng(3);dry=np.zeros(N);wet=np.zeros(N)
+drops=[.7,2.5,4.2,5.7,7.0,8.1];FALL=10.4;REV=12.9;TOSS=17.5;CL=23.6;CS=.46
 def add(s,t,g=1,w=.3):
     i=int(t*SR);s=s[:max(0,N-i)];dry[i:i+len(s)]+=s*g;wet[i:i+len(s)]+=s*g*w
 T=lambda d:np.arange(int(d*SR))/SR
@@ -34,11 +34,11 @@ add(pad([m(41),m(53),m(57)],5,1.5,700),REV,.13,.6)
 # 돌 = 계단, 음이 하나씩 올라감
 ch=[[41,57,60,65],[43,59,62,67],[45,60,64,69],[41,57,60,65],[43,59,62,67],[36,60,64,67]]
 for j,c in enumerate(([60,62,64,67,69,72])):
-    u=TOSS+j*.85;add(whoosh(.5),u,.18);add(thud(95,.4),u+.62,.4);add(note(m(c+12),2.2),u+.62,.34,.9);add(note(m(c+19),1.6),u+.62,.10,1)
+    u=TOSS+j*1.0;add(hit(.12,1200),u+.16,.3);add(thud(95,.4),u+.62,.4);add(note(m(c+12),2.2),u+.62,.34,.9);add(note(m(c+19),1.6),u+.62,.10,1)
     add(pad([m(q) for q in ch[j]],1.5,.35,1100),u+.2,.12,.6)
 for j,c in enumerate([72,74,76,79,81,84,88]):add(note(m(c),2),CL+j*CS+.38,.3,.9);add(hit(.1,1800),CL+j*CS+.4,.3)
-for u,c,d in((CL,[41,57,60,65],2),(CL+1.8,[43,59,62,67],2.1),(CL+3.64,[36,48,60,64,67,72],4.1)):add(pad([m(q) for q in c],d,.5,2000),u,.30,.6)
-add(thud(52,1.2),CL+3.7,.7,.6)
-for j in range(14):add(note(m([72,76,79,84,79,76,74,79][j%8]),1.8),CL+3.9+j*.26,.17,.9)
+for u,c,d in((CL,[41,57,60,65],2),(CL+1.8,[43,59,62,67],2.1),(CL+3.2,[36,48,60,64,67,72],4.7)):add(pad([m(q) for q in c],d,.5,2000),u,.30,.6)
+add(thud(52,1.2),CL+3.25,.7,.6)
+for j in range(16):add(note(m([72,76,79,84,79,76,74,79][j%8]),1.8),CL+3.4+j*.26,.17,.9)
 ir=rng.standard_normal(int(2.2*SR))*np.exp(-T(2.2)*3);out=dry+fftconvolve(wet,lp(ir,4500))[:N]*.02
 out=np.tanh(out/np.abs(out).max()*1.9);f=int(.35*SR);out[-f:]*=np.linspace(1,0,f);wavfile.write('a.wav',SR,(out*.85*32767).astype('int16'))
