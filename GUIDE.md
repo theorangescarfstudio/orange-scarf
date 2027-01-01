@@ -24,6 +24,14 @@
 - **점점 나빠지는 가정형**(`escalation`): 단순한 설정 하나 → 갈수록 나빠짐 → 반전. 예: 목도리가 거짓말할 때마다 길어진다면?
 - 두 구조를 한 편에 섞지 않는다. 글자를 못 읽어도 이야기가 이해되게 그린다. 결말은 위의 온기 기준을 따른다.
 
+### 긴 목도리 편 (2027-01-03 제작부터 시험)
+- **매주 유행 구조 2편에 입힌다.** 새 자리를 만들지 않는다. 나머지 2편(첫 데이트, 인도 편 등)은 평소 길이의 목도리와 따뜻한 이야기 그대로 만든다.
+- 끝이 보이지 않을 만큼 긴 목도리가 사건을 일으키거나 푼다. 첫 화면부터 길이가 보이고, 중간에 한 번은 카메라가 멀어지거나 따라가며 얼마나 긴지 보여 준다.
+- 두 편의 상황과 결말은 서로 달라야 하고, 아래 시험 장면의 이야기(산 너머 추운 사람)를 그대로 쓰지 않는다. 1월 24일 "거짓말하면 길어지는 목도리"와 겹치지 않게 거짓말은 소재로 쓰지 않는다.
+- `attrs`에 `scarf`를 적는다(긴 목도리 편 `long`, 나머지 `normal`). 유행 구조와 함께 바뀌므로 긴 목도리 덕분인지 단정하지 않는다.
+- 채널 이름은 그대로 둔다. 8편이 쌓이면 두 방식을 비교해 보고하고 사용자가 정한다.
+- 목도리 그리기(팽팽해짐, 산에 걸침, 몸에 감김)는 `brand/long-scarf/scene.html`을 본보기로 쓴다.
+
 ### 인도 배경 편 (한 달에 1편 정도)
 - 몬순 비, 짜이 한 잔, 붐비는 기차에서 자리 양보하기처럼 **누구나 공감할 따뜻한 이야기**의 배경으로 쓴다. 나라 자랑, 다른 나라와 비교, 정치·종교·계급, 국기·신상, 우스꽝스러운 고정관념은 넣지 않는다.
 - 첫 편은 2027-01-03 제작분. 그 뒤에는 마지막 인도 편에서 4주가 지났을 때 1편. 실험 구조 편과 따로 만들고, '우리 방식' 자리를 쓴다.
@@ -42,6 +50,7 @@
 
 ## 그림
 - 주인공: 흰 몸 + 주황(#ff8a3d) 목도리. 다른 인물은 다른 색 목도리. 글꼴 Anton.
+- **톤앤매너는 1편이 기준(사용자 결정, 2027-01-02):** 은은한 그라데이션 하늘, 겹친 산이나 배경 실루엣, 얇게 빛나는 땅 선, 떠다니는 빛가루, 어두운 가장자리, 눈 없는 흰 얼굴, 흰색과 주황색 두 줄 자막. 어둠에서 빛으로 바뀌는 흐름을 살린다. 장소와 색은 편마다 바꾸되 이 질감은 지킨다. 평평한 밝은 단색 배경, 점 눈, 만화풍 줄무늬는 쓰지 않는다(사용자가 품질이 떨어진다고 한 시안).
 - 1080x1920, 30fps, 25~40초. 자막 y 250~520. 중요한 동작은 y 520~1450(아래와 오른쪽은 쇼츠 버튼이 가림).
 - `engine/lib.js`의 도구(fig, ln, bez, dust 등)를 재사용하고 장면은 새로 짠다. `episodes/EP02/scene.html`이 본보기. `window.frame(t)`가 JPEG dataURL을 돌려줘야 한다.
 - 음악·효과음은 `audio.py`에서 numpy로 직접 합성해 `a.wav`로 저장. 남의 음원 금지.
@@ -75,4 +84,4 @@
 - 바꾼 이유는 `data/playbook.md`에 날짜와 근거 수치로 남긴다. 이 GUIDE의 '금지'와 '편마다 달라야 한다'는 성적과 상관없이 바꾸지 않는다.
 
 ## episodes.json 요소 값
-last_line: action/dialogue/question/message · info: open/late/plain · hook: mystery/question/versus/shock/relatable · structure: reveal/versus/journey/loop/escalation/twist/double_crisis · ending: hopeful/rescue/bittersweet/funny/twist · source: original/trend/experiment · trend: 유행 구조 편에만, engine/structures.py의 이름
+last_line: action/dialogue/question/message · info: open/late/plain · hook: mystery/question/versus/shock/relatable · structure: reveal/versus/journey/loop/escalation/twist/double_crisis · ending: hopeful/rescue/bittersweet/funny/twist · scarf: long/normal · source: original/trend/experiment · trend: 유행 구조 편에만, engine/structures.py의 이름
