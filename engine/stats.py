@@ -3,6 +3,7 @@
 로그가 공개되므로 열쇠 값과 성적 값은 찍지 않는다.
 읽기 전용 권한(yt-analytics.readonly, youtube.readonly)만 쓰며, 번역용 YT_REFRESH_TOKEN과 따로 둔다."""
 import os,json,sys,datetime as dt,urllib.parse,urllib.request,urllib.error
+from zoneinfo import ZoneInfo
 from translate import CHANNEL,call,find
 OUT='data/stats.json'
 def query(tok,vid,start,end,metrics,**k):
@@ -23,10 +24,14 @@ def drops(curve,length):
     step=[(at(i/10)-at((i+1)/10),i) for i in range(10)]
     return {'by_10pct':[round(at(i/10),3) for i in range(11)],
      'biggest_drops':[{'from_sec':round(i*length/10,1),'to_sec':round((i+1)*length/10,1),'lost':round(d,3)} for d,i in sorted(step,reverse=True)[:3] if d>0]}
-def collect(tok,vid,start,end,length):
+def day3(pub):
+    """공개일(태평양 시간) 사흘 뒤 날짜. 분석 API는 태평양 시간의 날짜 단위로만 끊을 수 있다."""
+    return (pub.astimezone(ZoneInfo('America/Los_Angeles'))+dt.timedelta(days=3)).strftime('%Y-%m-%d')
+def collect(tok,vid,start,end,length,pub):
     q=lambda m,**k:query(tok,vid,start,end,m,**k)
-    t=q('views,engagedViews,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained')
-    return {'total':t[0] if t and t[0].get('views') else None,
+    M='views,engagedViews,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained'
+    t=q(M);d3=day3(pub);f=query(tok,vid,start,d3,M) if d3<end else None # 편끼리 같은 기간으로 견주는 공개 첫 3일 성적
+    return {'total':t[0] if t and t[0].get('views') else None,'first3':f[0] if f and f[0].get('views') else None,
      'countries':q('views,engagedViews,averageViewDuration,averageViewPercentage',dimensions='country',sort='-views',maxResults=10),
      'traffic':q('views,engagedViews',dimensions='insightTrafficSourceType',sort='-views')[:5],
      'retention':drops(q('audienceWatchRatio',dimensions='elapsedVideoTimeRatio'),length)}
@@ -50,8 +55,8 @@ def main(check=False):
         v=find(e,vids)
         if not v:print(e['id'],'공개 영상 없음');continue
         # 분석 날짜는 태평양 시간 기준이라 공개일보다 하루 앞에서 시작한다
-        start=(dt.datetime.fromisoformat(v['snippet']['publishedAt'].replace('Z','+00:00'))-dt.timedelta(days=1)).strftime('%Y-%m-%d')
-        try:r=collect(tok,v['id'],start,end,e['length_sec'])
+        pub=dt.datetime.fromisoformat(v['snippet']['publishedAt'].replace('Z','+00:00'));start=(pub-dt.timedelta(days=1)).strftime('%Y-%m-%d')
+        try:r=collect(tok,v['id'],start,end,e['length_sec'],pub)
         except RuntimeError as x:print(e['id'],'분석 요청 실패',x);bad=1;continue
         print(e['id'],v['id'],{k:(len(x) if isinstance(x,list) else bool(x)) for k,x in r.items()})
         # 집계 전 빈 응답이 이미 받은 값을 지우지 않게 한다

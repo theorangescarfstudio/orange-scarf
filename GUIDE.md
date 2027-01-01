@@ -26,7 +26,7 @@
 
 ### 인도 배경 편 (한 달에 1편 정도)
 - 몬순 비, 짜이 한 잔, 붐비는 기차에서 자리 양보하기처럼 **누구나 공감할 따뜻한 이야기**의 배경으로 쓴다. 나라 자랑, 다른 나라와 비교, 정치·종교·계급, 국기·신상, 우스꽝스러운 고정관념은 넣지 않는다.
-- 첫 편은 2027-01-03 제작분. 그 뒤에는 마지막 인도 편에서 4주가 지났을 때 1편. 실험 구조 편과 따로 만들고, '검증된 방식' 2편 중 하나의 자리를 쓴다.
+- 첫 편은 2027-01-03 제작분. 그 뒤에는 마지막 인도 편에서 4주가 지났을 때 1편. 실험 구조 편과 따로 만들고, '우리 방식' 자리를 쓴다.
 - `attrs`의 setting은 `india_`로 시작하게(예: `india_train`), source는 `original`로 적는다. 배경 효과만 보도록 이야기 구조는 이미 써 본 것을 쓴다.
 
 ## 수익화 기준
@@ -64,12 +64,15 @@
 - 저장소는 공개다. 이메일, 이름, 열쇠 값을 넣지 않는다.
 
 ## 트렌드와 성적으로 고치는 법
-`data/insights.json`(우리 성적)과 `data/trends/latest.json`(외부 급상승)을 함께 본다.
-- **`data/stats.json`(유튜브 분석 API, 매일 자동 수집)도 읽는다.** `total`은 유효 조회수와 평균 시청, `retention.biggest_drops`는 가장 많이 나간 구간(초), `countries`는 나라별 시청이다. 빠진 구간은 그 편의 장면과 맞춰 보고 무엇이 나오던 때인지 적는다. 집계는 하루 이틀 늦으니 빈 값은 성적이 나쁜 것이 아니다. 파일이 없거나 오래됐으면 보고에 적고 메트리쿨 수치로 진행한다.
-- 매주 4편 = **검증된 방식 2 + 트렌드에서 온 구조 1 + 완전한 실험 1.** 우리 데이터가 8편 미만이면(`ready_to_adapt: false`) 서로 다른 유형을 고루 시험한다.
-- 트렌드에서는 **구조만** 가져온다(훅 종류, 길이, 전개, 결말). 최소 3개 채널에서 같은 구조가 보일 때만 추세로 본다.
+`python3 engine/analyze.py`가 만드는 `data/weekly_brief.md`(우리 성적, 유행 구조 판정, 다음 후보)와 `data/trends/brief.md`(지역별 급상승 구조)만 읽고 기획한다. 원자료(`latest.json`, `stats.json`)는 요약이 이상할 때만 본다.
+- **`data/stats.json`(유튜브 분석 API, 매일 자동 수집)이 성적의 바탕이다.** `first3`는 공개 첫 3일, `total`은 유효 조회수와 평균 시청, `retention.biggest_drops`는 가장 많이 나간 구간(초), `countries`는 나라별 시청이다. 빠진 구간은 그 편의 장면과 맞춰 보고 무엇이 나오던 때인지 적는다. 집계는 하루 이틀 늦으니 빈 값은 성적이 나쁜 것이 아니다. 파일이 없거나 오래됐으면 보고에 적고 메트리쿨 수치로 진행한다.
+- 매주 4편 = **유행 구조 2 + 우리 방식 1 + 실험 1.** 우리 방식은 성적이 좋았던 방식이고, 성적이 8편 미만이면(`ready_to_adapt: false`) 아직 안 해 본 유형이다. 정해진 편성과 인도 편은 우리 방식이나 실험 자리를 쓴다.
+- **유행 구조 고르기:** `weekly_brief.md`의 후보에서 서로 다른 두 구조를 고른다. 미국, 인도, 남미, 유럽 가운데 여러 지역에서 함께 뜨는 것을 먼저 본다. 한 지역에서 3개 채널 이상이 쓸 때만 그 지역에서 뜬다고 본다. 제목으로 나눈 근사치이니 보기 제목을 읽고 실제로 그 구조인지 확인한다. `attrs`에 source는 `trend`, trend는 구조 이름(`engine/structures.py`)을 적는다.
+- **구조만 가져온다**(훅 종류, 길이, 전개, 결말). 주황 목도리 주인공, 직접 만든 장면, '금지'와 '수익화 기준'은 그대로다. 한 나라만 아는 소재나 말장난은 누구나 아는 상황으로 바꾼다. 영상 자막은 영어다.
+- **공개 3일 뒤 판정:** 공개 첫 3일 점수를 나머지 편의 평균과 견준다. 이긴 구조는 상황, 장면, 결말을 새로 만든 이야기로 이어가고, 이긴 적 없이 세 번 지면 버린다. 비교할 편이 3편 없으면 판정하지 않는다. 계산은 `analyze.py`가 한다.
+- **8편이 쌓이면** 요약의 "유행 비중 검토"를 보고에 적는다. 비중을 3편으로 늘리거나 장르를 바꾸는 일은 사용자가 정한다.
 - 한 편에서는 요소를 한두 개만 바꾼다. 요소별 표본이 3편 미만이면 결론 내리지 않는다.
 - 바꾼 이유는 `data/playbook.md`에 날짜와 근거 수치로 남긴다. 이 GUIDE의 '금지'와 '편마다 달라야 한다'는 성적과 상관없이 바꾸지 않는다.
 
 ## episodes.json 요소 값
-last_line: action/dialogue/question/message · info: open/late/plain · hook: mystery/question/versus/shock/relatable · structure: reveal/versus/journey/loop/escalation/twist/double_crisis · ending: hopeful/rescue/bittersweet/funny/twist · source: original/trend/experiment
+last_line: action/dialogue/question/message · info: open/late/plain · hook: mystery/question/versus/shock/relatable · structure: reveal/versus/journey/loop/escalation/twist/double_crisis · ending: hopeful/rescue/bittersweet/funny/twist · source: original/trend/experiment · trend: 유행 구조 편에만, engine/structures.py의 이름
