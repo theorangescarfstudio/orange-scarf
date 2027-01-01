@@ -1,0 +1,13 @@
+{
+ "note": "유튜브 분석 API. 집계는 보통 하루 이틀 늦다. 수익 수치는 없음",
+ "episodes": {
+  "EP01": {
+   "youtube_id": "rVn7pj01zcY",
+   "checked": "2027-01-01T19:46:51+00:00",
+   "total": null,
+   "countries": [],
+   "traffic": [],
+   "retention": null
+  }
+ }
+}
