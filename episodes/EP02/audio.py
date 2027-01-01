@@ -2,7 +2,7 @@ import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
 SR=48000;END=31;N=SR*END;rng=np.random.default_rng(3);dry=np.zeros(N);wet=np.zeros(N)
-T0=.5;P=1.86;LAUGH=9.6;STORM=12.2;BREAK=13.5;TF=16.2;CATCH=16.84;PULL=20.3;B9=22.5;B10=23.4;WALK=23.7
+T0=.5;P=1.86;LAUGH=9.6;STORM=12.2;BREAK=13.5;TF=16.2;CATCH=16.84;PULL=20.3;B9=22.5;B10=23.75;WALK=23.95
 def add(s,t,g=1,w=.3):
     i=int(t*SR);s=s[:max(0,N-i)];dry[i:i+len(s)]+=s*g;wet[i:i+len(s)]+=s*g*w
 T=lambda d:np.arange(int(d*SR))/SR
