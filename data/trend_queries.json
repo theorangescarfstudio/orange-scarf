@@ -1,1 +1,14 @@
-["stickman animation", "motivation vs discipline", "animated story shorts", "life lesson animation", "discipline animation", "mindset animation", "what if animation", "3d animation explained", "physics simulation", "comparison animation", "who wins animation", "emotional animation", "relatable animation", "satisfying simulation", "kindness animation", "silent story animation"]
+{
+ "_": "검색 1개 = 하루 한도 100회 중 1회. 하루 한 번 자동 실행에 수동 실행 한 번을 더해도 넘지 않게 45개까지만 쓴다(engine/trends.py가 막는다). region은 그 지역 말로 찾는다는 뜻이고, 영상의 지역은 채널이 밝힌 나라로 다시 정한다.",
+ "animation": ["stickman animation", "motivation vs discipline", "animated story shorts", "life lesson animation", "mindset animation", "what if animation", "3d animation explained", "physics simulation", "comparison animation", "who wins animation", "emotional animation", "relatable animation", "kindness animation", "silent story animation"],
+ "regions": {
+  "us": {"regionCode": "US", "relevanceLanguage": "en", "q": ["short film plot twist", "what would you do", "act of kindness", "wait for the end", "who wins challenge", "relatable skit", "old couple love story"]},
+  "india": {"regionCode": "IN", "relevanceLanguage": "hi", "q": ["हिंदी कहानी एनिमेशन", "दिल छू लेने वाली कहानी", "प्रेरक कहानी", "अंत तक देखो", "emotional story hindi", "comedy story hindi"]},
+  "latam_es": {"regionCode": "MX", "relevanceLanguage": "es", "q": ["animación historia corta", "historia emotiva", "qué pasaría si", "final inesperado", "quién gana reto"]},
+  "latam_pt": {"regionCode": "BR", "relevanceLanguage": "pt", "q": ["animação história curta", "história emocionante", "o que aconteceria se", "final inesperado história"]},
+  "europe_de": {"regionCode": "DE", "relevanceLanguage": "de", "q": ["animation kurze geschichte", "was wäre wenn", "unerwartetes ende"]},
+  "europe_fr": {"regionCode": "FR", "relevanceLanguage": "fr", "q": ["animation histoire courte", "que se passerait-il si", "fin inattendue"]},
+  "europe_it": {"regionCode": "IT", "relevanceLanguage": "it", "q": ["animazione storia breve", "cosa succederebbe se"]},
+  "europe_gb": {"regionCode": "GB", "relevanceLanguage": "en", "q": ["british short film twist"]}
+ }
+}
