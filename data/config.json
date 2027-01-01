@@ -1,0 +1,9 @@
+{
+ "mode": "review",
+ "_mode": "review = 메트리쿨에 초안(draft)으로만 넣고 승인을 기다림 / auto = 바로 예약",
+ "per_week": 4,
+ "slots_kst": ["Tue 01:00", "Thu 01:00", "Sat 01:00", "Sun 01:00"],
+ "monthly_cap": 20,
+ "metricool_brand_id": "9515695",
+ "channel": "@OneOrangeScarf"
+}
