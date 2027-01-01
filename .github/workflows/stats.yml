@@ -1,0 +1,15 @@
+name: stats
+on:
+  push: {branches: [analytics-api], paths: [engine/stats.py, .github/workflows/stats.yml]}
+permissions: {contents: read}
+concurrency: stats
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 engine/stats.py check
+        env:
+          YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}"
+          YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}"
+          YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}"
