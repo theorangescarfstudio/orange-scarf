@@ -1,0 +1,1579 @@
+{
+ "generated": "2027-01-02T08:56:19+00:00",
+ "scanned": 2065,
+ "kept": 1590,
+ "named": 362,
+ "searches": 45,
+ "failed": 0,
+ "compared_to": null,
+ "region_counts": {
+  "us": 415,
+  "india": 386,
+  "latam": 196,
+  "europe": 183,
+  "other": 174,
+  "unknown": 236
+ },
+ "basis": [
+  1,
+  [
+   "3d animation explained",
+   "act of kindness",
+   "animación historia corta",
+   "animated story shorts",
+   "animation histoire courte",
+   "animation kurze geschichte",
+   "animazione storia breve",
+   "animação história curta",
+   "british short film twist",
+   "comedy story hindi",
+   "comparison animation",
+   "cosa succederebbe se",
+   "emotional animation",
+   "emotional story hindi",
+   "fin inattendue",
+   "final inesperado",
+   "final inesperado história",
+   "historia emotiva",
+   "história emocionante",
+   "kindness animation",
+   "life lesson animation",
+   "mindset animation",
+   "motivation vs discipline",
+   "o que aconteceria se",
+   "old couple love story",
+   "physics simulation",
+   "que se passerait-il si",
+   "quién gana reto",
+   "qué pasaría si",
+   "relatable animation",
+   "relatable skit",
+   "short film plot twist",
+   "silent story animation",
+   "stickman animation",
+   "unerwartetes ende",
+   "wait for the end",
+   "was wäre wenn",
+   "what if animation",
+   "what would you do",
+   "who wins animation",
+   "who wins challenge",
+   "अंत तक देखो",
+   "दिल छू लेने वाली कहानी",
+   "प्रेरक कहानी",
+   "हिंदी कहानी एनिमेशन"
+  ]
+ ],
+ "structures": [
+  {
+   "name": "only_one",
+   "videos": 59,
+   "channels": 55,
+   "by_region": {
+    "us": 12,
+    "india": 5,
+    "latam": 13,
+    "europe": 8
+   },
+   "regions": 4,
+   "share": 0.163,
+   "growth": 0.81,
+   "median_views": 2083472,
+   "median_length": 57,
+   "small_channels": 26,
+   "examples": [
+    {
+     "title": "They All Walked Over Him... Then They Call Him Selfish. #reality   #animation",
+     "channel": "Blame Animation",
+     "region": "india",
+     "views": 75526182,
+     "length": 41
+    },
+    {
+     "title": "Everyone Waits for Rain. You Shouldn't! #motivation #discipline",
+     "channel": "Stick Figure It Out",
+     "region": "europe",
+     "views": 20492764,
+     "length": 59
+    },
+    {
+     "title": "He Gave Everyone A Piece Of His Heart ❤️",
+     "channel": "Inner Versus",
+     "region": "us",
+     "views": 26520473,
+     "length": 47
+    }
+   ]
+  },
+  {
+   "name": "versus",
+   "videos": 74,
+   "channels": 65,
+   "by_region": {
+    "us": 18,
+    "india": 8,
+    "latam": 0,
+    "europe": 8
+   },
+   "regions": 3,
+   "share": 0.204,
+   "growth": 1.26,
+   "median_views": 528392,
+   "median_length": 42.0,
+   "small_channels": 39,
+   "examples": [
+    {
+     "title": "Whose claws are strongest #animals #animation #strongestclaw",
+     "channel": "What happens",
+     "region": "unknown",
+     "views": 78123183,
+     "length": 78
+    },
+    {
+     "title": "Planning vs Trying: Who Gets Out First?",
+     "channel": "simply mindset",
+     "region": "other",
+     "views": 3711696,
+     "length": 50
+    },
+    {
+     "title": "Keep Watering | Hard Work vs Talent",
+     "channel": "Wintality",
+     "region": "us",
+     "views": 3825382,
+     "length": 22
+    }
+   ]
+  },
+  {
+   "name": "object_lesson",
+   "videos": 48,
+   "channels": 47,
+   "by_region": {
+    "us": 10,
+    "india": 6,
+    "latam": 1,
+    "europe": 9
+   },
+   "regions": 3,
+   "share": 0.133,
+   "growth": 0.69,
+   "median_views": 2074063,
+   "median_length": 47.0,
+   "small_channels": 25,
+   "examples": [
+    {
+     "title": "You Can’t Turn Your Own Key #motivation #discipline",
+     "channel": "Crownd Mentality",
+     "region": "europe",
+     "views": 39834929,
+     "length": 47
+    },
+    {
+     "title": "He Gave Everyone A Piece Of His Heart ❤️",
+     "channel": "Inner Versus",
+     "region": "us",
+     "views": 26520473,
+     "length": 47
+    },
+    {
+     "title": "He Cut a Gap in His New Bridge #railway#animation #3danimation #3d #stickman #funny",
+     "channel": "Flick Clips",
+     "region": "other",
+     "views": 5252099,
+     "length": 38
+    }
+   ]
+  },
+  {
+   "name": "reversal",
+   "videos": 38,
+   "channels": 36,
+   "by_region": {
+    "us": 11,
+    "india": 13,
+    "latam": 1,
+    "europe": 3
+   },
+   "regions": 3,
+   "share": 0.105,
+   "growth": 0.85,
+   "median_views": 2353946,
+   "median_length": 51.5,
+   "small_channels": 13,
+   "examples": [
+    {
+     "title": "They All Walked Over Him... Then They Call Him Selfish. #reality   #animation",
+     "channel": "Blame Animation",
+     "region": "india",
+     "views": 75526182,
+     "length": 41
+    },
+    {
+     "title": "He Laughed at the Square Wheels… Then Asked to Trade 🚲",
+     "channel": "Probably Ask",
+     "region": "other",
+     "views": 8883799,
+     "length": 25
+    },
+    {
+     "title": "Everyone Was Smiling… Until One Mask Broke 🎭💔 #animation #shorts",
+     "channel": "Nobody told you this",
+     "region": "europe",
+     "views": 38293788,
+     "length": 60
+    }
+   ]
+  },
+  {
+   "name": "hidden_reason",
+   "videos": 40,
+   "channels": 37,
+   "by_region": {
+    "us": 5,
+    "india": 18,
+    "latam": 5,
+    "europe": 0
+   },
+   "regions": 3,
+   "share": 0.11,
+   "growth": 0.79,
+   "median_views": 1353361,
+   "median_length": 75.5,
+   "small_channels": 16,
+   "examples": [
+    {
+     "title": "Why did he smile after I ruined his car? 🫟 #supercars #animation #kindness",
+     "channel": "Nicklas Gundersen",
+     "region": "unknown",
+     "views": 33878748,
+     "length": 27
+    },
+    {
+     "title": "Sauteli Maa Ne Beti Ke Baal Kaate... Phir Khud Kyun Royi? 💔",
+     "channel": "Neha Hidden Tales",
+     "region": "india",
+     "views": 8508092,
+     "length": 51
+    },
+    {
+     "title": "Enterrados vivos por engano: a verdade assustadora ⚰️🔥 #Curiosidades #História #animação",
+     "channel": "O Que Aconteceria Se..",
+     "region": "latam",
+     "views": 808468,
+     "length": 70
+    }
+   ]
+  },
+  {
+   "name": "scale_up",
+   "videos": 35,
+   "channels": 31,
+   "by_region": {
+    "us": 13,
+    "india": 2,
+    "latam": 2,
+    "europe": 5
+   },
+   "regions": 2,
+   "share": 0.097,
+   "growth": 1.23,
+   "median_views": 955210,
+   "median_length": 43,
+   "small_channels": 23,
+   "examples": [
+    {
+     "title": "From a marble to the Las Vegas Sphere",
+     "channel": "Next To Huge",
+     "region": "latam",
+     "views": 12867745,
+     "length": 14
+    },
+    {
+     "title": "The Giant Told Them to Stay Quiet #shorts",
+     "channel": "Octagon Legends",
+     "region": "us",
+     "views": 9996698,
+     "length": 47
+    },
+    {
+     "title": "What Happens If You Fold Paper 42 Times? #didyouknow #animation #funfacts #3danimation #shorts",
+     "channel": "The Hole Story",
+     "region": "unknown",
+     "views": 5675063,
+     "length": 24
+    }
+   ]
+  },
+  {
+   "name": "outcast_wins",
+   "videos": 20,
+   "channels": 19,
+   "by_region": {
+    "us": 3,
+    "india": 8,
+    "latam": 2,
+    "europe": 2
+   },
+   "regions": 2,
+   "share": 0.055,
+   "growth": 1.85,
+   "median_views": 2289913,
+   "median_length": 46.5,
+   "small_channels": 12,
+   "examples": [
+    {
+     "title": "They All Walked Over Him... Then They Call Him Selfish. #reality   #animation",
+     "channel": "Blame Animation",
+     "region": "india",
+     "views": 75526182,
+     "length": 41
+    },
+    {
+     "title": "He Laughed at the Square Wheels… Then Asked to Trade 🚲",
+     "channel": "Probably Ask",
+     "region": "other",
+     "views": 8883799,
+     "length": 25
+    },
+    {
+     "title": "Remember Who STAYED.",
+     "channel": "hierro_english",
+     "region": "us",
+     "views": 11680349,
+     "length": 46
+    }
+   ]
+  },
+  {
+   "name": "kindness",
+   "videos": 21,
+   "channels": 19,
+   "by_region": {
+    "us": 4,
+    "india": 4,
+    "latam": 1,
+    "europe": 1
+   },
+   "regions": 2,
+   "share": 0.058,
+   "growth": 0.74,
+   "median_views": 1656969,
+   "median_length": 56,
+   "small_channels": 9,
+   "examples": [
+    {
+     "title": "He Gave Everyone A Piece Of His Heart ❤️",
+     "channel": "Inner Versus",
+     "region": "us",
+     "views": 26520473,
+     "length": 47
+    },
+    {
+     "title": "Raat 1 baje tyre puncture. Madad loge ya gaadi chalaoge? 😨",
+     "channel": "The Story Vault | Hindi Stories",
+     "region": "india",
+     "views": 17893331,
+     "length": 127
+    },
+    {
+     "title": "Not Everyone Deserves Your Kindness 💔 |  #animation #animatedshorts #moralstory #shorts",
+     "channel": "Harika souls",
+     "region": "unknown",
+     "views": 10622438,
+     "length": 25
+    }
+   ]
+  },
+  {
+   "name": "challenge",
+   "videos": 19,
+   "channels": 19,
+   "by_region": {
+    "us": 8,
+    "india": 2,
+    "latam": 2,
+    "europe": 1
+   },
+   "regions": 1,
+   "share": 0.052,
+   "growth": 1.67,
+   "median_views": 877638,
+   "median_length": 48,
+   "small_channels": 10,
+   "examples": [
+    {
+     "title": "Can a 5 cm hammer drive this giant nail? 🔨 #physics #simulation #satisfying",
+     "channel": "Physics on Replay Lab",
+     "region": "unknown",
+     "views": 3541703,
+     "length": 12
+    },
+    {
+     "title": "Can he get five more minutes?",
+     "channel": "Impact Frame",
+     "region": "latam",
+     "views": 2902107,
+     "length": 15
+    },
+    {
+     "title": "Can he save the Bugatti?! 😭🏎️ Wait till the end…#Fortnite #FortniteMemes #Comedy #FYP",
+     "channel": "Fortnite Memes",
+     "region": "us",
+     "views": 6171081,
+     "length": 80
+    }
+   ]
+  },
+  {
+   "name": "relatable_when",
+   "videos": 23,
+   "channels": 18,
+   "by_region": {
+    "us": 4,
+    "india": 2,
+    "latam": 2,
+    "europe": 2
+   },
+   "regions": 1,
+   "share": 0.064,
+   "growth": 1.19,
+   "median_views": 1469027,
+   "median_length": 36,
+   "small_channels": 11,
+   "examples": [
+    {
+     "title": "When You Miss the School Bus 😭",
+     "channel": "Tenrai Studio",
+     "region": "unknown",
+     "views": 22641109,
+     "length": 31
+    },
+    {
+     "title": "How Every Room Fight With Your Sibling Ends",
+     "channel": "Worst Possible Moment",
+     "region": "europe",
+     "views": 9495451,
+     "length": 18
+    },
+    {
+     "title": "When Your Baby Plays Favorites Right in Front of You 💀 #animation #shorts",
+     "channel": "Marvel Animations ",
+     "region": "other",
+     "views": 1654525,
+     "length": 16
+    }
+   ]
+  },
+  {
+   "name": "viewer_choice",
+   "videos": 20,
+   "channels": 18,
+   "by_region": {
+    "us": 8,
+    "india": 1,
+    "latam": 2,
+    "europe": 1
+   },
+   "regions": 1,
+   "share": 0.055,
+   "growth": 0.46,
+   "median_views": 2103075,
+   "median_length": 55.0,
+   "small_channels": 6,
+   "examples": [
+    {
+     "title": "Would you have stayed quiet?",
+     "channel": "Sticky Stories",
+     "region": "latam",
+     "views": 18449965,
+     "length": 47
+    },
+    {
+     "title": "Who Ends Up in the Dark? 🔥 #shorts",
+     "channel": "The Cloaklings",
+     "region": "unknown",
+     "views": 5531175,
+     "length": 46
+    },
+    {
+     "title": "Breaking Free! Who Would You Go Back For? #discipline #stickman #animation",
+     "channel": "Whatnot Motion",
+     "region": "us",
+     "views": 8890518,
+     "length": 55
+    }
+   ]
+  },
+  {
+   "name": "what_if",
+   "videos": 13,
+   "channels": 12,
+   "by_region": {
+    "us": 1,
+    "india": 2,
+    "latam": 5,
+    "europe": 1
+   },
+   "regions": 1,
+   "share": 0.036,
+   "growth": 0.34,
+   "median_views": 269929,
+   "median_length": 66,
+   "small_channels": 9,
+   "examples": [
+    {
+     "title": "What If You Were the Only One Who Looked Up?",
+     "channel": "Simply Wordless",
+     "region": "unknown",
+     "views": 31866126,
+     "length": 61
+    },
+    {
+     "title": "What If You Were the Only One Who Kept His Wings? #animation",
+     "channel": "Not Gray",
+     "region": "us",
+     "views": 5055411,
+     "length": 49
+    },
+    {
+     "title": "What If Zeus ATTACKED Shiva? #shiva  #zeus  #mythology  #animation",
+     "channel": "Clark",
+     "region": "india",
+     "views": 1933235,
+     "length": 58
+    }
+   ]
+  }
+ ],
+ "top": [
+  {
+   "id": "AOW50k6qhkc",
+   "title": "#animatedstory #animatedcartoon #dios #shorts",
+   "channel": "ANIMFOON",
+   "country": "IN",
+   "region": "india",
+   "subs": 173000,
+   "views": 199336281,
+   "likes": 1739985,
+   "length": 90,
+   "age_days": 7.5,
+   "views_per_hour": 1104740,
+   "score": 9.1,
+   "structures": [],
+   "query": "animated story shorts"
+  },
+  {
+   "id": "_gygRLgkpIQ",
+   "title": "They All Walked Over Him... Then They Call Him Selfish. #reality   #animation",
+   "channel": "Blame Animation",
+   "country": "IN",
+   "region": "india",
+   "subs": 42400,
+   "views": 75526182,
+   "likes": 609475,
+   "length": 41,
+   "age_days": 5.9,
+   "views_per_hour": 533648,
+   "score": 8.97,
+   "structures": [
+    "only_one",
+    "reversal",
+    "outcast_wins"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "-mZgZnDYBd8",
+   "title": "#animatedstory #animatedcartoon #dios",
+   "channel": "FF DARK",
+   "country": "IN",
+   "region": "india",
+   "subs": 108000,
+   "views": 88720744,
+   "likes": 811300,
+   "length": 61,
+   "age_days": 4.6,
+   "views_per_hour": 807122,
+   "score": 8.82,
+   "structures": [],
+   "query": "animated story shorts"
+  },
+  {
+   "id": "Qzi2X9FRB-4",
+   "title": "Don't Forget The First Man",
+   "channel": "Visual Mind Animation",
+   "country": "US",
+   "region": "us",
+   "subs": 58100,
+   "views": 62751346,
+   "likes": 455365,
+   "length": 38,
+   "age_days": 4.8,
+   "views_per_hour": 542366,
+   "score": 8.76,
+   "structures": [],
+   "query": "stickman animation"
+  },
+  {
+   "id": "eO_nExzT7Vc",
+   "title": "You Can’t Turn Your Own Key #motivation #discipline",
+   "channel": "Crownd Mentality",
+   "country": "GB",
+   "region": "europe",
+   "subs": 29500,
+   "views": 39834929,
+   "likes": 180025,
+   "length": 47,
+   "age_days": 4.5,
+   "views_per_hour": 364869,
+   "score": 8.68,
+   "structures": [
+    "object_lesson"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "In7LkxVWeYQ",
+   "title": "Simple Deewaar Se Bijli Tak ka Safar ⚡ #engineering #dam #animation",
+   "channel": "Nosy Human",
+   "country": "IN",
+   "region": "india",
+   "subs": 37800,
+   "views": 39175077,
+   "likes": 399814,
+   "length": 96,
+   "age_days": 3.7,
+   "views_per_hour": 439654,
+   "score": 8.65,
+   "structures": [],
+   "query": "3d animation explained"
+  },
+  {
+   "id": "swnNYSnGX0c",
+   "title": "Whose claws are strongest #animals #animation #strongestclaw",
+   "channel": "What happens",
+   "country": null,
+   "region": "unknown",
+   "subs": 88800,
+   "views": 78123183,
+   "likes": 560928,
+   "length": 78,
+   "age_days": 6.8,
+   "views_per_hour": 476696,
+   "score": 8.62,
+   "structures": [
+    "versus"
+   ],
+   "query": "comparison animation"
+  },
+  {
+   "id": "fT_nwJ-iNMM",
+   "title": "He Laughed at the Square Wheels… Then Asked to Trade 🚲",
+   "channel": "Probably Ask",
+   "country": "PK",
+   "region": "other",
+   "subs": 2850,
+   "views": 8883799,
+   "likes": 30100,
+   "length": 25,
+   "age_days": 2.1,
+   "views_per_hour": 178467,
+   "score": 8.61,
+   "structures": [
+    "reversal",
+    "outcast_wins"
+   ],
+   "query": "stickman animation"
+  },
+  {
+   "id": "PQJ99Dq68uY",
+   "title": "From a marble to the Las Vegas Sphere",
+   "channel": "Next To Huge",
+   "country": "CO",
+   "region": "latam",
+   "subs": 2670,
+   "views": 12867745,
+   "likes": 30679,
+   "length": 14,
+   "age_days": 4.6,
+   "views_per_hour": 115328,
+   "score": 8.61,
+   "structures": [
+    "scale_up"
+   ],
+   "query": "comparison animation"
+  },
+  {
+   "id": "hrXmQSbSQwA",
+   "title": "Small act of kindness 🥹❤️ #shorts #shortsfeed #aesthetic #edits #fyp #viral",
+   "channel": "Most Edits",
+   "country": null,
+   "region": "us",
+   "subs": 42000,
+   "views": 42534314,
+   "likes": 358140,
+   "length": 17,
+   "age_days": 4.6,
+   "views_per_hour": 384381,
+   "score": 8.58,
+   "structures": [],
+   "query": "act of kindness"
+  },
+  {
+   "id": "PBiCrNj68Ck",
+   "title": "🌱❤️ A Little Act of Kindness Can Make a Big Difference! 🥹🐒part-1 #fbshorts",
+   "channel": "rescue.monkey",
+   "country": "FR",
+   "region": "europe",
+   "subs": 73300,
+   "views": 37878590,
+   "likes": 388661,
+   "length": 73,
+   "age_days": 2.2,
+   "views_per_hour": 720169,
+   "score": 8.57,
+   "structures": [],
+   "query": "act of kindness"
+  },
+  {
+   "id": "Ak7q4oNF28Y",
+   "title": "Everyone Waits for Rain. You Shouldn't! #motivation #discipline",
+   "channel": "Stick Figure It Out",
+   "country": "GB",
+   "region": "europe",
+   "subs": 8180,
+   "views": 20492764,
+   "likes": 65726,
+   "length": 59,
+   "age_days": 5.4,
+   "views_per_hour": 158529,
+   "score": 8.55,
+   "structures": [
+    "only_one"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "wLRi8rSmtbg",
+   "title": "#animatedstory#animated #shorts",
+   "channel": "ARMAN.100K",
+   "country": "IN",
+   "region": "india",
+   "subs": 24600,
+   "views": 33527447,
+   "likes": 305495,
+   "length": 64,
+   "age_days": 5.2,
+   "views_per_hour": 267501,
+   "score": 8.54,
+   "structures": [],
+   "query": "animated story shorts"
+  },
+  {
+   "id": "iymQ3ahCS1c",
+   "title": "Five Diggers. One Winner. 💎",
+   "channel": "Redline Motion",
+   "country": null,
+   "region": "unknown",
+   "subs": 3260,
+   "views": 8977397,
+   "likes": 43091,
+   "length": 38,
+   "age_days": 3.4,
+   "views_per_hour": 111264,
+   "score": 8.37,
+   "structures": [
+    "versus"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "lVm2_BCD-mw",
+   "title": "When You Miss the School Bus 😭",
+   "channel": "Tenrai Studio",
+   "country": null,
+   "region": "unknown",
+   "subs": 18800,
+   "views": 22641109,
+   "likes": 180858,
+   "length": 31,
+   "age_days": 4.8,
+   "views_per_hour": 198291,
+   "score": 8.36,
+   "structures": [
+    "relatable_when"
+   ],
+   "query": "relatable animation"
+  },
+  {
+   "id": "WxT-aetoN7c",
+   "title": "1 YEAR OF SINGING. WHO WINS? 🎤",
+   "channel": "UNBROKEN.",
+   "country": "CA",
+   "region": "other",
+   "subs": 13800,
+   "views": 21219190,
+   "likes": 295452,
+   "length": 34,
+   "age_days": 6.3,
+   "views_per_hour": 140923,
+   "score": 8.31,
+   "structures": [],
+   "query": "who wins animation"
+  },
+  {
+   "id": "ZGqCf_IUNiM",
+   "title": "Simple Act Of Kindness ❤️🥹",
+   "channel": "Absolute Rishav",
+   "country": "IN",
+   "region": "india",
+   "subs": 38200,
+   "views": 47339797,
+   "likes": 0,
+   "length": 14,
+   "age_days": 12.0,
+   "views_per_hour": 164713,
+   "score": 8.3,
+   "structures": [],
+   "query": "act of kindness"
+  },
+  {
+   "id": "FeNksY6c-wI",
+   "title": "How Every Room Fight With Your Sibling Ends",
+   "channel": "Worst Possible Moment",
+   "country": "IT",
+   "region": "europe",
+   "subs": 3250,
+   "views": 9495451,
+   "likes": 28254,
+   "length": 18,
+   "age_days": 4.5,
+   "views_per_hour": 87978,
+   "score": 8.29,
+   "structures": [
+    "relatable_when"
+   ],
+   "query": "emotional animation"
+  },
+  {
+   "id": "xbRFob87la4",
+   "title": "Remember Who STAYED.",
+   "channel": "hierro_english",
+   "country": "US",
+   "region": "us",
+   "subs": 7360,
+   "views": 11680349,
+   "likes": 121643,
+   "length": 46,
+   "age_days": 3.6,
+   "views_per_hour": 134999,
+   "score": 8.28,
+   "structures": [
+    "outcast_wins"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "FozUeYa4Zkk",
+   "title": "Sand Toy Destroy Revenge 😱 Wait For End Twist 😂🔥 #reels",
+   "channel": "Chillar Creator",
+   "country": "IN",
+   "region": "india",
+   "subs": 15700,
+   "views": 22447710,
+   "likes": 127427,
+   "length": 32,
+   "age_days": 6.8,
+   "views_per_hour": 136943,
+   "score": 8.27,
+   "structures": [
+    "reversal"
+   ],
+   "query": "wait for the end"
+  },
+  {
+   "id": "tVYxRrda1T8",
+   "title": "Kisaan Ke Ek Jugaad Ne Sabko Hairaan Kar Diya! #themadedit #facts #animation #stickmananimation",
+   "channel": "The MAD Edit",
+   "country": "IN",
+   "region": "india",
+   "subs": 14300,
+   "views": 17792892,
+   "likes": 146590,
+   "length": 98,
+   "age_days": 4.9,
+   "views_per_hour": 152810,
+   "score": 8.25,
+   "structures": [],
+   "query": "stickman animation"
+  },
+  {
+   "id": "NW6xZJ4hHSQ",
+   "title": "A simple act of kindness can change someone's entire world. #kindofficers #kindness",
+   "channel": "OddlyMotion",
+   "country": null,
+   "region": "us",
+   "subs": 22000,
+   "views": 35222580,
+   "likes": 214408,
+   "length": 27,
+   "age_days": 13.0,
+   "views_per_hour": 113117,
+   "score": 8.24,
+   "structures": [],
+   "query": "act of kindness"
+  },
+  {
+   "id": "TyJWQcyDQWU",
+   "title": "He Gave Everyone A Piece Of His Heart ❤️",
+   "channel": "Inner Versus",
+   "country": "US",
+   "region": "us",
+   "subs": 23200,
+   "views": 26520473,
+   "likes": 208479,
+   "length": 47,
+   "age_days": 7.4,
+   "views_per_hour": 148447,
+   "score": 8.21,
+   "structures": [
+    "only_one",
+    "kindness",
+    "object_lesson"
+   ],
+   "query": "life lesson animation"
+  },
+  {
+   "id": "VTtAJAMZrw4",
+   "title": "Sab Behosh, Peeche Truck: Rukoge Ya Khud Chalaoge? #shorts #animation",
+   "channel": "Midnight Kahaniyan",
+   "country": "IN",
+   "region": "india",
+   "subs": 19000,
+   "views": 11586607,
+   "likes": 98899,
+   "length": 108,
+   "age_days": 2.0,
+   "views_per_hour": 238014,
+   "score": 8.14,
+   "structures": [],
+   "query": "हिंदी कहानी एनिमेशन"
+  },
+  {
+   "id": "dww6P70I2f8",
+   "title": "Everyone Was Smiling… Until One Mask Broke 🎭💔 #animation #shorts",
+   "channel": "Nobody told you this",
+   "country": "ES",
+   "region": "europe",
+   "subs": 72000,
+   "views": 38293788,
+   "likes": 400953,
+   "length": 60,
+   "age_days": 7.3,
+   "views_per_hour": 218319,
+   "score": 8.06,
+   "structures": [
+    "only_one",
+    "reversal",
+    "object_lesson"
+   ],
+   "query": "stickman animation"
+  },
+  {
+   "id": "DBaP1Q3us0I",
+   "title": "He Cut a Gap in His New Bridge #railway#animation #3danimation #3d #stickman #funny",
+   "channel": "Flick Clips",
+   "country": "PK",
+   "region": "other",
+   "subs": 2780,
+   "views": 5252099,
+   "likes": 22210,
+   "length": 38,
+   "age_days": 2.9,
+   "views_per_hour": 75916,
+   "score": 8.02,
+   "structures": [
+    "object_lesson"
+   ],
+   "query": "stickman animation"
+  },
+  {
+   "id": "50LYH34u7O4",
+   "title": "#animatedstory #animatedcarto",
+   "channel": "ByteGlitchOfficial",
+   "country": "IN",
+   "region": "india",
+   "subs": 17300,
+   "views": 15222672,
+   "likes": 0,
+   "length": 90,
+   "age_days": 5.1,
+   "views_per_hour": 125171,
+   "score": 8.02,
+   "structures": [],
+   "query": "animated story shorts"
+  },
+  {
+   "id": "QpK-awufSk4",
+   "title": "#animatedstory #animation #ffshorts #earrings",
+   "channel": "Rushtoon",
+   "country": null,
+   "region": "unknown",
+   "subs": 3820,
+   "views": 6699080,
+   "likes": 41323,
+   "length": 61,
+   "age_days": 3.8,
+   "views_per_hour": 72868,
+   "score": 8.01,
+   "structures": [],
+   "query": "animated story shorts"
+  },
+  {
+   "id": "9ANhMflbZxs",
+   "title": "Wait for end😂 #funny #comedy #viralvideo #shortsfeed #cutebaby #viral",
+   "channel": "The Gaurav shorts ",
+   "country": "IN",
+   "region": "india",
+   "subs": 67800,
+   "views": 24358014,
+   "likes": 117439,
+   "length": 28,
+   "age_days": 3.8,
+   "views_per_hour": 266414,
+   "score": 7.98,
+   "structures": [],
+   "query": "wait for the end"
+  },
+  {
+   "id": "H2xpRt5b890",
+   "title": "Wait for the end 😆 funny #duet #comedy #christmas",
+   "channel": "Ibeabuchi Chioma",
+   "country": "NG",
+   "region": "other",
+   "subs": 4010,
+   "views": 12358364,
+   "likes": 43192,
+   "length": 15,
+   "age_days": 13.9,
+   "views_per_hour": 37008,
+   "score": 7.96,
+   "structures": [],
+   "query": "wait for the end"
+  },
+  {
+   "id": "Q6hBLBZwlF0",
+   "title": "baby water challenge,who win? #funnybaby #baby #babyattitude #babygirl #familycomedy #momlife",
+   "channel": " Geo Breakdownyt",
+   "country": "IN",
+   "region": "india",
+   "subs": 1140,
+   "views": 3882885,
+   "likes": 10352,
+   "length": 16,
+   "age_days": 3.3,
+   "views_per_hour": 48948,
+   "score": 7.95,
+   "structures": [],
+   "query": "who wins challenge"
+  },
+  {
+   "id": "WJncHZcPalE",
+   "title": "Why did he smile after I ruined his car? 🫟 #supercars #animation #kindness",
+   "channel": "Nicklas Gundersen",
+   "country": null,
+   "region": "unknown",
+   "subs": 148000,
+   "views": 33878748,
+   "likes": 181038,
+   "length": 27,
+   "age_days": 3.7,
+   "views_per_hour": 381021,
+   "score": 7.94,
+   "structures": [
+    "hidden_reason"
+   ],
+   "query": "kindness animation"
+  },
+  {
+   "id": "nDIjKPUCvgU",
+   "title": "Focus on one thing. Strike gold.",
+   "channel": "Before Perfect",
+   "country": "KR",
+   "region": "other",
+   "subs": 1220,
+   "views": 3235809,
+   "likes": 14435,
+   "length": 24,
+   "age_days": 2.3,
+   "views_per_hour": 57846,
+   "score": 7.93,
+   "structures": [],
+   "query": "mindset animation"
+  },
+  {
+   "id": "ChfgVSCWap8",
+   "title": "Comfort Grows Weak Roots #discipline #animation #motivation",
+   "channel": "Two Paths",
+   "country": "US",
+   "region": "us",
+   "subs": 16700,
+   "views": 12215716,
+   "likes": 61741,
+   "length": 51,
+   "age_days": 4.3,
+   "views_per_hour": 118671,
+   "score": 7.91,
+   "structures": [
+    "object_lesson"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "_nIZwFSpX-A",
+   "title": "Papa Phone Pe Hain... Toh Darwaze Pe Kaun Hai? #shorts",
+   "channel": "BigLabs",
+   "country": "IN",
+   "region": "india",
+   "subs": 31400,
+   "views": 22513548,
+   "likes": 140303,
+   "length": 72,
+   "age_days": 8.0,
+   "views_per_hour": 117607,
+   "score": 7.91,
+   "structures": [],
+   "query": "comedy story hindi"
+  },
+  {
+   "id": "A5bmUijGxFU",
+   "title": "Nobody Checked If The Door Was Locked #motivation #animation  #discipline #beatsaber #edit",
+   "channel": "SmartMind Studio",
+   "country": "IN",
+   "region": "india",
+   "subs": 3990,
+   "views": 9589490,
+   "likes": 35811,
+   "length": 40,
+   "age_days": 9.6,
+   "views_per_hour": 41473,
+   "score": 7.9,
+   "structures": [
+    "only_one",
+    "object_lesson"
+   ],
+   "query": "stickman animation"
+  },
+  {
+   "id": "0fmNVzYJU2I",
+   "title": "What If Chile Was Actually Holding Earth Together? 🇨🇱",
+   "channel": "Countryball Madness",
+   "country": "US",
+   "region": "us",
+   "subs": 745,
+   "views": 3619280,
+   "likes": 7663,
+   "length": 19,
+   "age_days": 3.9,
+   "views_per_hour": 38530,
+   "score": 7.9,
+   "structures": [],
+   "query": "what if animation"
+  },
+  {
+   "id": "FWDPWo68KnA",
+   "title": "Doctor Ne Walk Bola Hai\" — Papa Ka 2 Saal Purana Raaz 🥺❤️ #emotionalstory #shorts",
+   "channel": "Mr Das Gaming",
+   "country": "IN",
+   "region": "india",
+   "subs": 12100,
+   "views": 10316317,
+   "likes": 0,
+   "length": 107,
+   "age_days": 4.2,
+   "views_per_hour": 101754,
+   "score": 7.9,
+   "structures": [],
+   "query": "emotional story hindi"
+  },
+  {
+   "id": "86NpBdagpok",
+   "title": "Everyone Dropped It. He Didn't. 🧱 #shorts ",
+   "channel": "MindShift Animation",
+   "country": "US",
+   "region": "us",
+   "subs": 4770,
+   "views": 8930056,
+   "likes": 26186,
+   "length": 31,
+   "age_days": 7.4,
+   "views_per_hour": 50189,
+   "score": 7.89,
+   "structures": [
+    "only_one"
+   ],
+   "query": "stickman animation"
+  },
+  {
+   "id": "brfNH9ytCKI",
+   "title": "He Made a Sand Heart… Wait for the End 😱❤️ #shorts #shortsfeed",
+   "channel": "Fliory Shorts Fun",
+   "country": "IN",
+   "region": "india",
+   "subs": 3370,
+   "views": 7451747,
+   "likes": 46900,
+   "length": 35,
+   "age_days": 6.8,
+   "views_per_hour": 45340,
+   "score": 7.89,
+   "structures": [
+    "object_lesson"
+   ],
+   "query": "wait for the end"
+  },
+  {
+   "id": "Grp0cPUgx88",
+   "title": "What If You Were the Only One Who Looked Up?",
+   "channel": "Simply Wordless",
+   "country": null,
+   "region": "unknown",
+   "subs": 50400,
+   "views": 31866126,
+   "likes": 237678,
+   "length": 61,
+   "age_days": 11.2,
+   "views_per_hour": 118222,
+   "score": 7.87,
+   "structures": [
+    "what_if",
+    "only_one"
+   ],
+   "query": "stickman animation"
+  },
+  {
+   "id": "nds8a--fukw",
+   "title": "What If a Cow Ate Bullets? #shorts  #3danimation",
+   "channel": "Duck C Films",
+   "country": "LK",
+   "region": "other",
+   "subs": 23500,
+   "views": 22914540,
+   "likes": 564642,
+   "length": 20,
+   "age_days": 12.6,
+   "views_per_hour": 75893,
+   "score": 7.85,
+   "structures": [],
+   "query": "what if animation"
+  },
+  {
+   "id": "JcPbVZ07wL0",
+   "title": "Talent vs Hard Work 💪 Who Really Wins? #shorts",
+   "channel": "Grit in Motion",
+   "country": null,
+   "region": "unknown",
+   "subs": 9990,
+   "views": 9525140,
+   "likes": 40423,
+   "length": 22,
+   "age_days": 5.0,
+   "views_per_hour": 79365,
+   "score": 7.84,
+   "structures": [
+    "versus",
+    "outcast_wins"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "L2IcTQdMogY",
+   "title": "robot  Ne Badal Di bandar ki kismat # #aistory #aivideo #emotional #monkey",
+   "channel": "Surjeet Rajput",
+   "country": null,
+   "region": "unknown",
+   "subs": 7230,
+   "views": 7460294,
+   "likes": 77408,
+   "length": 63,
+   "age_days": 4.1,
+   "views_per_hour": 76564,
+   "score": 7.84,
+   "structures": [],
+   "query": "emotional animation"
+  },
+  {
+   "id": "QwGrqmPOVTM",
+   "title": "You're Trying NOT to Laugh at a Funeral 💀",
+   "channel": "Tiny Regret",
+   "country": "IL",
+   "region": "other",
+   "subs": 4950,
+   "views": 3835033,
+   "likes": 65662,
+   "length": 55,
+   "age_days": 1.5,
+   "views_per_hour": 107579,
+   "score": 7.84,
+   "structures": [],
+   "query": "relatable animation"
+  },
+  {
+   "id": "DDaez4CvIQU",
+   "title": "The Giant Told Them to Stay Quiet #shorts",
+   "channel": "Octagon Legends",
+   "country": "US",
+   "region": "us",
+   "subs": 8390,
+   "views": 9996698,
+   "likes": 53703,
+   "length": 47,
+   "age_days": 6.6,
+   "views_per_hour": 62870,
+   "score": 7.83,
+   "structures": [
+    "scale_up"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "MAN1Ld0Gd7g",
+   "title": "What Happens If You Fold Paper 42 Times? #didyouknow #animation #funfacts #3danimation #shorts",
+   "channel": "The Hole Story",
+   "country": null,
+   "region": "unknown",
+   "subs": 2050,
+   "views": 5675063,
+   "likes": 17234,
+   "length": 24,
+   "age_days": 6.6,
+   "views_per_hour": 35957,
+   "score": 7.83,
+   "structures": [
+    "scale_up"
+   ],
+   "query": "what if animation"
+  },
+  {
+   "id": "wZlbVtOumi8",
+   "title": "Who are you smiling for? #shorts #motivation #animation #stickman",
+   "channel": "Alteron",
+   "country": "US",
+   "region": "us",
+   "subs": 44100,
+   "views": 27384009,
+   "likes": 194846,
+   "length": 47,
+   "age_days": 10.7,
+   "views_per_hour": 106643,
+   "score": 7.81,
+   "structures": [],
+   "query": "stickman animation"
+  },
+  {
+   "id": "zgpcV45i7DI",
+   "title": "Would you have stayed quiet?",
+   "channel": "Sticky Stories",
+   "country": "BR",
+   "region": "latam",
+   "subs": 22000,
+   "views": 18449965,
+   "likes": 107118,
+   "length": 47,
+   "age_days": 9.8,
+   "views_per_hour": 78672,
+   "score": 7.8,
+   "structures": [
+    "viewer_choice"
+   ],
+   "query": "stickman animation"
+  },
+  {
+   "id": "kb4YOMT6lq4",
+   "title": "They Poured Concrete Over It...10Years Later 🤯🌱",
+   "channel": "Buddha_Inspire",
+   "country": null,
+   "region": "unknown",
+   "subs": 3370,
+   "views": 4506947,
+   "likes": 19744,
+   "length": 32,
+   "age_days": 3.1,
+   "views_per_hour": 60366,
+   "score": 7.79,
+   "structures": [],
+   "query": "stickman animation"
+  },
+  {
+   "id": "_ScUc0nGTwA",
+   "title": "Nobody Is Coming to Carve You. #shorts",
+   "channel": "Shhh!",
+   "country": "IL",
+   "region": "other",
+   "subs": 1920,
+   "views": 5781305,
+   "likes": 23741,
+   "length": 29,
+   "age_days": 8.0,
+   "views_per_hour": 30121,
+   "score": 7.78,
+   "structures": [
+    "only_one"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "oDd5tWsKqCU",
+   "title": "No Risk, No Freedom #motivation #mindset #growth",
+   "channel": "EverEmber",
+   "country": "TW",
+   "region": "other",
+   "subs": 1800,
+   "views": 5815340,
+   "likes": 21763,
+   "length": 22,
+   "age_days": 8.5,
+   "views_per_hour": 28484,
+   "score": 7.77,
+   "structures": [],
+   "query": "stickman animation"
+  },
+  {
+   "id": "dumiLdA55nI",
+   "title": "Happy New Year 🧨🎆 #animation #newyear #kindness",
+   "channel": "Nicklas Gundersen",
+   "country": null,
+   "region": "unknown",
+   "subs": 148000,
+   "views": 19757527,
+   "likes": 245666,
+   "length": 27,
+   "age_days": 1.9,
+   "views_per_hour": 440652,
+   "score": 7.77,
+   "structures": [],
+   "query": "kindness animation"
+  },
+  {
+   "id": "RmTKNzHX7Ws",
+   "title": "The Fly That Cleaned an Airport #animation #animatedstory #airport",
+   "channel": "Mowgli Studio",
+   "country": null,
+   "region": "unknown",
+   "subs": 1360,
+   "views": 5431748,
+   "likes": 59381,
+   "length": 72,
+   "age_days": 9.2,
+   "views_per_hour": 24729,
+   "score": 7.76,
+   "structures": [],
+   "query": "animated story shorts"
+  },
+  {
+   "id": "TbvZfT5sJZ4",
+   "title": "The Unforgettable Act of Kindness! ❤️‍🩹  Love Me Not – Ravyn Lenae Slowed",
+   "channel": "Heartora",
+   "country": "QA",
+   "region": "other",
+   "subs": 15800,
+   "views": 16476926,
+   "likes": 199725,
+   "length": 57,
+   "age_days": 11.7,
+   "views_per_hour": 58771,
+   "score": 7.76,
+   "structures": [],
+   "query": "act of kindness"
+  },
+  {
+   "id": "byg1ypVSvj0",
+   "title": "You Only Need 1 Friend Like This. 💪#motivation #mindset #inspiration #animation #shorts",
+   "channel": "Scarfed Hero",
+   "country": null,
+   "region": "unknown",
+   "subs": 14200,
+   "views": 12815497,
+   "likes": 177689,
+   "length": 38,
+   "age_days": 8.2,
+   "views_per_hour": 65158,
+   "score": 7.74,
+   "structures": [
+    "outcast_wins"
+   ],
+   "query": "mindset animation"
+  },
+  {
+   "id": "QyYUknFRBjs",
+   "title": "They Used Your Bridge. You Kept The Skill #motivation #stickman #animation #phonk",
+   "channel": "Stick Onward",
+   "country": null,
+   "region": "unknown",
+   "subs": 5720,
+   "views": 7560552,
+   "likes": 49440,
+   "length": 81,
+   "age_days": 6.6,
+   "views_per_hour": 47406,
+   "score": 7.73,
+   "structures": [
+    "object_lesson"
+   ],
+   "query": "stickman animation"
+  },
+  {
+   "id": "ScZb56G8ShM",
+   "title": "Who Ends Up in the Dark? 🔥 #shorts",
+   "channel": "The Cloaklings",
+   "country": null,
+   "region": "unknown",
+   "subs": 2040,
+   "views": 5531175,
+   "likes": 30925,
+   "length": 46,
+   "age_days": 7.8,
+   "views_per_hour": 29511,
+   "score": 7.73,
+   "structures": [
+    "viewer_choice"
+   ],
+   "query": "kindness animation"
+  },
+  {
+   "id": "ib7-mFy8XA4",
+   "title": "Will this tiny hammer start the New Year? 🔨 #physics #simulation #happynewyear",
+   "channel": "Physics on Replay Lab",
+   "country": null,
+   "region": "unknown",
+   "subs": 2210,
+   "views": 2399717,
+   "likes": 6369,
+   "length": 12,
+   "age_days": 1.4,
+   "views_per_hour": 69850,
+   "score": 7.72,
+   "structures": [
+    "scale_up"
+   ],
+   "query": "physics simulation"
+  },
+  {
+   "id": "cbWuAnpTSHs",
+   "title": "Bro really said gross like pee 😭",
+   "channel": "Meerix",
+   "country": "PH",
+   "region": "other",
+   "subs": 44800,
+   "views": 15692451,
+   "likes": 104906,
+   "length": 8,
+   "age_days": 4.4,
+   "views_per_hour": 148901,
+   "score": 7.71,
+   "structures": [],
+   "query": "relatable animation"
+  }
+ ]
+}
